@@ -304,7 +304,7 @@ RSpec.describe 'Create a collection deposit' do
     within('#workflows-table') do
       expect(page).to have_css('td', text: 'On')
       expect(page).to have_css('th', text: 'Reviewers')
-      expect(page).to have_css('td ul li', text: 'Pennywise (pennywise)')
+      expect(page).to have_css('td', text: 'Pennywise (pennywise)')
     end
 
     # Terms of use
