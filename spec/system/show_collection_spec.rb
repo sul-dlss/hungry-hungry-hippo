@@ -155,10 +155,10 @@ RSpec.describe 'Show a collection' do
         expect(page).to have_link('Edit', href: edit_collection_path(druid, tab: 'participants'))
         expect(page).to have_css('tr', text: 'Managers')
         manager = collection.managers.first
-        expect(page).to have_css('td ul li', text: "#{manager.name} (#{manager.sunetid})")
+        expect(page).to have_css('td', text: "#{manager.name} (#{manager.sunetid})")
         expect(page).to have_css('tr', text: 'Depositors')
         depositor = collection.depositors.first
-        expect(page).to have_css('td ul li', text: "#{depositor.name} (#{depositor.sunetid})")
+        expect(page).to have_css('td', text: "#{depositor.name} (#{depositor.sunetid})")
       end
 
       # Workflows table
