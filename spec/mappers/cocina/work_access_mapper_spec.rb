@@ -81,7 +81,7 @@ RSpec.describe Cocina::WorkAccessMapper do
         embargo: {
           view: 'world',
           download: 'world',
-          releaseDate: '2025-01-11T00:00:00+00:00'
+          releaseDate: '2025-01-11T00:00:00-08:00'
         }
       )
     end

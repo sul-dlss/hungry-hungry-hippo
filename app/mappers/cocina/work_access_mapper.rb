@@ -4,6 +4,9 @@
 module Cocina
   # Maps WorkForm to Cocina access parameters
   class WorkAccessMapper
+    # A release date is saved as midnight in this zone.
+    RELEASE_DATE_TIME_ZONE = 'Pacific Time (US & Canada)'
+
     def self.call(...)
       new(...).call
     end
@@ -45,7 +48,7 @@ module Cocina
           {
             view: access,
             download: access,
-            releaseDate: release_date.to_datetime.iso8601
+            releaseDate: release_date.in_time_zone(RELEASE_DATE_TIME_ZONE).iso8601
           }
       }
     end
