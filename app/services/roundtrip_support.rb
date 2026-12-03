@@ -12,7 +12,8 @@ class RoundtripSupport
                     {
                       structural: normalize_structural_attrs(structural_attrs: cocina_object.structural.to_h,
                                                              version: cocina_object.version),
-                      description: normalize_description_attrs(description_attrs: cocina_object.description.to_h)
+                      description: normalize_description_attrs(description_attrs: cocina_object.description.to_h),
+                      access: normalize_access_attrs(access_attrs: cocina_object.access.to_h)
                     }
                   else
                     {}
@@ -31,6 +32,14 @@ class RoundtripSupport
     structural_attrs
   end
   private_class_method :normalize_structural_attrs
+
+  def self.normalize_access_attrs(access_attrs:)
+    # Only the release date matters: older release dates are midnight UTC, rather than midnight Pacific.
+    release_date = access_attrs.dig(:embargo, :releaseDate)
+    access_attrs[:embargo][:releaseDate] = release_date.to_date.to_datetime if release_date
+    access_attrs
+  end
+  private_class_method :normalize_access_attrs
 
   def self.normalize_description_attrs(description_attrs:)
     # Form ordering doesn't matter and may be re-ordered by Argo description updates.

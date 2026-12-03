@@ -26,6 +26,22 @@ RSpec.describe RoundtripSupport do
         expect(described_class.changed?(cocina_object:)).to be false
       end
     end
+
+    context 'when the release date is the same date at a different time' do
+      let(:original_cocina_object) { with_release_date(cocina_object, DateTime.parse('2027-06-10T00:00:00Z')) }
+
+      it 'returns false' do
+        expect(described_class.changed?(cocina_object:, original_cocina_object:)).to be false
+      end
+    end
+
+    context 'when the release date is a different date' do
+      let(:original_cocina_object) { with_release_date(cocina_object, DateTime.parse('2027-06-11T00:00:00-07:00')) }
+
+      it 'returns true' do
+        expect(described_class.changed?(cocina_object:, original_cocina_object:)).to be true
+      end
+    end
   end
 
   describe '#normalize_cocina_object' do
@@ -34,7 +50,10 @@ RSpec.describe RoundtripSupport do
       let(:expected_cocina_object) do
         dro_with_structural_and_metadata_fixture.new(
           # This is the deterministic form ordering.
-          description: dro_fixture.description.new(form: expected_form)
+          description: dro_fixture.description.new(form: expected_form),
+          access: dro_fixture.access.new(
+            embargo: dro_fixture.access.embargo.new(releaseDate: DateTime.new(2027, 6, 10))
+          )
         )
       end
       let(:expected_form) do
@@ -83,5 +102,10 @@ RSpec.describe RoundtripSupport do
         expect(described_class.normalize_cocina_object(cocina_object:)).to equal_cocina collection_with_metadata_fixture
       end
     end
+  end
+
+  def with_release_date(cocina_object, release_date)
+    embargo = cocina_object.access.embargo.new(releaseDate: release_date)
+    cocina_object.new(access: cocina_object.access.new(embargo:))
   end
 end

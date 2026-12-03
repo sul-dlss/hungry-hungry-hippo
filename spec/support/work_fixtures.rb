@@ -262,7 +262,7 @@ def degree_granting_contributor_fixture
 end
 
 def release_date_fixture
-  DateTime.new(2027, 6, 10)
+  DateTime.new(2027, 6, 10, 0, 0, 0, '-07:00')
 end
 
 def creation_date_fixture
