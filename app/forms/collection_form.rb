@@ -2,13 +2,14 @@
 
 # Form for a Collection
 class CollectionForm < ApplicationForm
-  has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors
+  has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors,
+           prepopulate: true, on_assign: :replace
 
   before_validation do
     blank_managers = managers.select(&:empty?)
     next if blank_managers.empty?
 
-    self.managers = managers - blank_managers
+    self.managers = managers.to_a - blank_managers
   end
   validates :managers,
             length: {
@@ -20,7 +21,7 @@ class CollectionForm < ApplicationForm
     blank_reviewers = reviewers.select(&:empty?)
     next if blank_reviewers.empty?
 
-    self.reviewers = reviewers - blank_reviewers
+    self.reviewers = reviewers.to_a - blank_reviewers
   end
 
   before_validation if: :review_enabled do
@@ -42,7 +43,7 @@ class CollectionForm < ApplicationForm
     blank_contributors = contributors.select(&:empty?)
     next if blank_contributors.empty?
 
-    self.contributors = contributors - blank_contributors
+    self.contributors = contributors.to_a - blank_contributors
   end
 
   def self.immutable_attributes

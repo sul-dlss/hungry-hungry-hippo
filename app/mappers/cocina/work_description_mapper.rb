@@ -65,8 +65,9 @@ module Cocina
 
     def access_contact_params
       DescriptionCocinaBuilder.contact_emails(
-        # Use `#dup` because mutating the passed-in form object would be unexpected
-        contact_emails: work_form.contact_emails.dup.tap do |contact_emails|
+        # Copy the rows because mutating the passed-in form object would be unexpected.
+        # (`#dup` on the association proxy would share its records.)
+        contact_emails: work_form.contact_emails.to_a.dup.tap do |contact_emails|
           next if work_form.works_contact_email.blank?
 
           contact_emails << ContactEmailForm.new(email: work_form.works_contact_email)

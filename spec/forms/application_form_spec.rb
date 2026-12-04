@@ -54,8 +54,8 @@ RSpec.describe ApplicationForm do
 
     let(:test_form_class) do
       Class.new(described_class) do
-        has_many :widgets, render_if_empty: true, minimum_rows: 2
-        has_one :publication_date, render_if_empty: true
+        has_many :widgets, prepopulate: 2
+        has_one :publication_date, prepopulate: true
       end
     end
 
@@ -78,21 +78,21 @@ RSpec.describe ApplicationForm do
     end
 
     it 'sets explicit cardinality metadata for has_many' do
-      expect(TestForm.nested_association_definitions[:widgets][:repeatable]).to be(true)
-      expect(form_instance.widgets).to eq([])
+      expect(TestForm.associations['widgets'][:type]).to eq(:has_many)
+      expect(form_instance.widgets).to be_empty
     end
 
     it 'supports render options metadata for has_many' do
-      expect(TestForm.nested_attributes_options[:widgets]).to include(render_if_empty: true, minimum_rows: 2)
+      expect(TestForm.nested_attributes_options['widgets']).to include(prepopulate: 2)
     end
 
     it 'sets explicit cardinality metadata for has_one' do
-      expect(TestForm.nested_association_definitions[:publication_date][:repeatable]).to be(false)
+      expect(TestForm.associations['publication_date'][:type]).to eq(:has_one)
       expect(form_instance.publication_date).to be_nil
     end
 
     it 'supports render options metadata for has_one' do
-      expect(TestForm.nested_attributes_options[:publication_date]).to include(render_if_empty: true)
+      expect(TestForm.nested_attributes_options['publication_date']).to include(prepopulate: true)
     end
 
     it 'hydrates has_one attributes as a single form object' do
@@ -102,15 +102,15 @@ RSpec.describe ApplicationForm do
       expect(form_instance.publication_date.year).to eq(2024)
     end
 
-    it 'seed_for_form_render! builds minimum rows for has_many' do
-      form_instance.seed_for_form_render!
+    it 'prepopulate! builds minimum rows for has_many' do
+      form_instance.prepopulate!
 
       expect(form_instance.widgets.size).to eq(2)
       expect(form_instance.widgets).to all(be_a(WidgetForm))
     end
 
-    it 'seed_for_form_render! builds empty has_one when configured' do
-      form_instance.seed_for_form_render!
+    it 'prepopulate! builds empty has_one when configured' do
+      form_instance.prepopulate!
 
       expect(form_instance.publication_date).to be_a(PublicationDateForm)
     end
@@ -134,20 +134,20 @@ RSpec.describe ApplicationForm do
     end
 
     it 'stores options keyed by nested association name' do
-      expect(TestForm.nested_attributes_options).to eq(
-        widgets: { allow_destroy: true },
-        publication_date: { reject_if: :all_blank }
+      expect(TestForm.nested_attributes_options).to match(
+        'widgets' => include(allow_destroy: true),
+        'publication_date' => include(reject_if: :all_blank)
       )
     end
   end
 
-  describe '.seed_for_form_render!' do
+  describe '.prepopulate!' do
     subject(:form_instance) { TestForm.new }
 
     let(:test_form_class) do
       Class.new(described_class) do
-        has_many :widgets, minimum_rows: 1
-        has_one :publication_date, render_if_empty: true
+        has_many :widgets, prepopulate: 1
+        has_one :publication_date, prepopulate: true
       end
     end
 
@@ -160,8 +160,8 @@ RSpec.describe ApplicationForm do
       stub_const('TestForm', test_form_class)
     end
 
-    it 'seed_for_form_render! returns self' do
-      expect(form_instance.seed_for_form_render!).to eq(form_instance)
+    it 'prepopulate! returns self' do
+      expect(form_instance.prepopulate!).to eq(form_instance)
     end
   end
 
@@ -171,13 +171,13 @@ RSpec.describe ApplicationForm do
     let(:base_test_form_class) do
       Class.new(described_class) do
         attribute :foo, :string
-        has_many :widgets, :gadgets
+        has_many :widgets, :gadgets, prepopulate: true
       end
     end
 
     let(:child_test_form_class) do
       Class.new(base_test_form_class) do
-        has_many :thingamabobs
+        has_many :thingamabobs, prepopulate: true
       end
     end
 
@@ -213,11 +213,11 @@ RSpec.describe ApplicationForm do
     end
 
     it 'merges nested attributes options from parent and child' do
-      expect(ChildTestForm.nested_attributes_options).to eq({ widgets: {}, gadgets: {}, thingamabobs: {} })
+      expect(ChildTestForm.nested_attributes_options.keys).to eq(%w[widgets gadgets thingamabobs])
     end
 
     it 'supports render preparation across inherited nested associations' do
-      child_form_instance.seed_for_form_render!
+      child_form_instance.prepopulate!
 
       expect(child_form_instance.widgets).to be_present
       expect(child_form_instance.gadgets).to be_present
@@ -255,7 +255,7 @@ RSpec.describe ApplicationForm do
 
     it 'returns loggable errors when there are errors' do
       expect(form.valid?(:deposit)).to be false
-      expect(form.loggable_errors).to eq ['Test foo: blank', 'Test widgets: invalid']
+      expect(form.loggable_errors).to eq ['Test foo: blank', "Test widgets[0].fake_attr: Can't be blank"]
     end
   end
 end
