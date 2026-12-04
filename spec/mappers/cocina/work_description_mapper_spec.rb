@@ -83,4 +83,25 @@ RSpec.describe Cocina::WorkDescriptionMapper, type: :mapping do
       end.value).to eq('Author accepted version')
     end
   end
+
+  context 'with a contact email provided by the collection' do
+    let(:work_form) do
+      WorkForm.new(
+        title: title_fixture,
+        contact_emails_attributes: [{ email: 'author@stanford.edu' }],
+        works_contact_email: 'required@stanford.edu'
+      )
+    end
+
+    let(:mapped_emails) do
+      description.access.accessContact.select { |contact| contact.type == 'email' }.map(&:value)
+    end
+
+    it 'maps the collection email without adding it to the form' do
+      described_class.call(work_form:)
+
+      expect(mapped_emails.count('required@stanford.edu')).to eq(1)
+      expect(work_form.contact_emails.map(&:email)).to eq(['author@stanford.edu'])
+    end
+  end
 end

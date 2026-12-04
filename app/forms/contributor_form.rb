@@ -2,13 +2,13 @@
 
 # Form for a contributor
 class ContributorForm < ApplicationForm
-  has_many :affiliations
+  has_many :affiliations, prepopulate: true, on_assign: :replace
 
   before_validation do
     blank_affiliations = affiliations.select(&:empty?)
     next if blank_affiliations.empty?
 
-    self.affiliations = affiliations - blank_affiliations
+    self.affiliations = affiliations.to_a - blank_affiliations
   end
 
   attribute :first_name, :string

@@ -23,7 +23,7 @@ class CollectionsController < ApplicationController
       # This gets rid of the default empty nested forms.
       reviewers_attributes: [],
       depositors_attributes: []
-    ).seed_for_form_render!
+    ).prepopulate!
     set_tab_form_presenter
 
     render :form
@@ -141,7 +141,7 @@ class CollectionsController < ApplicationController
   def set_collection_form_from_cocina
     @cocina_object = Sdr::Repository.find(druid: params.expect(:druid))
     @collection_form = Form::CollectionMapper.call(cocina_object: @cocina_object, collection: @collection)
-                                             .seed_for_form_render!
+                                             .prepopulate!
   end
 
   def set_status

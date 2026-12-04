@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 # The base class for all form classes
-class ApplicationForm
-  include ActiveModel::NestedAttributes
-
+class ApplicationForm < Voids::Base
   class << self
     FORM_CLASS_SUFFIX = 'Form'
 
@@ -21,8 +19,14 @@ class ApplicationForm
     # Use in controllers to validate expected parameters for forms
     def permitted_params
       user_editable_attributes.tap do |attrs|
-        attrs << nested_attributes if defined?(nested_attributes)
+        attrs << nested_attributes if associations.any?
       end
+    end
+
+    # Nested attribute keys for strong parameters, e.g.,
+    # `{ contributors_attributes: {}, publication_date_attributes: {} }`
+    def nested_attributes
+      associations.keys.to_h { |association| [:"#{association}_attributes", {}] }
     end
 
     private
@@ -43,7 +47,8 @@ class ApplicationForm
   end
 
   # @return [Array<String>] a list of validation errors for this form and any nested forms.
-  #   The errors are formatted as "<model name> <attribute>: <error_type>".
+  #   The errors are formatted as "<model name> <attribute>: <error_type>", where nested
+  #   errors are keyed by association and index, e.g., "Work contributors[0].first_name: ...".
   #   This method is primarily intended for reporting validation errors to Ahoy.
   def loggable_errors
     errors.map { |error| "#{model_name} #{error.attribute}: #{error.type}" }

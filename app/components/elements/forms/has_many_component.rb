@@ -133,7 +133,7 @@ module Elements
 
       def template_model
         model_class.new.tap do |form_instance|
-          form_instance.seed_for_form_render! if form_instance.respond_to?(:seed_for_form_render!)
+          form_instance.prepopulate! if form_instance.respond_to?(:prepopulate!)
         end
       end
 
