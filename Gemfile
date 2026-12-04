@@ -78,6 +78,8 @@ gem 'sdr_view_components'
 gem 'state_machines-activerecord'
 gem 'validate_url'
 gem 'view_component'
+# TODO: Pin a released version once sul-dlss/voids#19 ships as 4.0.0
+gem 'voids', github: 'sul-dlss/voids', branch: 'voids-4-0' # ActiveModel form objects with nested attributes
 gem 'whenever', require: false
 
 group :development, :test do
