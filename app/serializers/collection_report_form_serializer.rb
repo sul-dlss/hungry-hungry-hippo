@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Serializer for Admin::CollectionReportForm
+# Legacy deserializer (see ApplicationSerializer) for Admin::CollectionReportForm
 class CollectionReportFormSerializer < ApplicationSerializer
-  private
-
   def klass
     Admin::CollectionReportForm
   end
