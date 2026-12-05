@@ -49,6 +49,50 @@ RSpec.describe ApplicationForm do
     end
   end
 
+  describe '.params_from' do
+    let(:test_form_class) do
+      Class.new(described_class) do
+        attribute :title, :string
+        has_many :widgets
+      end
+    end
+    let(:widget_form_class) { Class.new(described_class) { attribute :name, :string } }
+
+    before do
+      stub_const('WidgetForm', widget_form_class)
+      stub_const('TestForm', test_form_class)
+    end
+
+    def params(hash)
+      ActionController::Parameters.new(hash)
+    end
+
+    it 'permits indexed nested attributes, as fields_for submits them' do
+      form_params = TestForm.params_from(params(test: { title: 'A title', other: 'x',
+                                                        widgets_attributes: { '0' => { name: 'One' } } }))
+
+      expect(form_params.to_h).to eq('title' => 'A title', 'widgets_attributes' => { '0' => { 'name' => 'One' } })
+    end
+
+    it 'returns empty params when the form params are absent' do
+      expect(TestForm.params_from(params({})).to_h).to eq({})
+    end
+
+    it 'raises when required form params are absent' do
+      expect { TestForm.params_from(params({}), required: true) }
+        .to raise_error(ActionController::ParameterMissing)
+    end
+
+    it 'raises when the form params are not a hash' do
+      [true, false].each do |required|
+        expect { TestForm.params_from(params(test: 'invalid'), required:) }
+          .to raise_error(ActionController::ParameterMissing)
+        expect { TestForm.params_from(params(test: %w[invalid]), required:) }
+          .to raise_error(ActionController::ParameterMissing)
+      end
+    end
+  end
+
   describe '.has_many and .has_one' do
     subject(:form_instance) { TestForm.new }
 
@@ -208,8 +252,9 @@ RSpec.describe ApplicationForm do
     end
 
     it 'merges nested attribute definitions from parent and child' do
-      expect(ChildTestForm.nested_attributes).to eq({ widgets_attributes: {}, gadgets_attributes: {},
-                                                      thingamabobs_attributes: {} })
+      expect(ChildTestForm.permitted_params).to include({ widgets_attributes: [:fake_attr] },
+                                                        { gadgets_attributes: [:fake_attr] },
+                                                        { thingamabobs_attributes: [:fake_attr] })
     end
 
     it 'merges nested attributes options from parent and child' do

@@ -33,7 +33,7 @@ module Admin
     end
 
     def user_search_form_params
-      params.expect(admin_user_search: UserSearchForm.permitted_params)
+      UserSearchForm.params_from(params, required: true)
     end
   end
 end

@@ -38,7 +38,7 @@ class ContactsController < ApplicationController
   private
 
   def contact_form_params
-    params.expect(contact: ContactForm.permitted_params)
+    ContactForm.params_from(params, required: true)
   end
 
   def set_contact_form_conditions
