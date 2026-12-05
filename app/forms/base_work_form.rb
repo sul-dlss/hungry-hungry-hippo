@@ -11,7 +11,7 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
     'Final published version of the work'
   ].freeze
 
-  has_many :related_works, :contact_emails, :contributors, :keywords, prepopulate: true, on_assign: :replace
+  has_many :related_works, :contact_emails, :contributors, :keywords, prepopulate: true
   has_one :publication_date, :create_date_single, :create_date_range_from, :create_date_range_to, prepopulate: true
 
   # At least one contributor is required.
@@ -33,10 +33,6 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
 
   attribute :druid, :string
   alias id druid
-
-  def persisted?
-    druid.present?
-  end
 
   attribute :collection_druid, :string
 

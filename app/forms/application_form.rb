@@ -41,11 +41,6 @@ class ApplicationForm < Voids::Base
     end
   end
 
-  # NOTE: Override in subclasses if needed, e.g., to change when a form is considered empty
-  def empty?
-    attributes.all? { |_name, value| value.blank? }
-  end
-
   # @return [Array<String>] a list of validation errors for this form and any nested forms.
   #   The errors are formatted as "<model name> <attribute>: <error_type>", where nested
   #   errors are keyed by association and index, e.g., "Work contributors[0].first_name: ...".
