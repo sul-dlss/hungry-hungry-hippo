@@ -4,6 +4,9 @@
 # All attributes should be added here (instead of subclasses) so that mappers
 # don't need to know about subclasses.
 class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
+  # Every Work form subclass routes, and names its params, as a Work.
+  model_name_for :work
+
   STANFORD_UNIVERSITY = 'Stanford University'
   ARTICLE_VERSION_IDENTIFICATION_OPTIONS = [
     'Author submitted version',
