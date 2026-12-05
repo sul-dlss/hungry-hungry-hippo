@@ -3,7 +3,7 @@
 # Form for a Collection
 class CollectionForm < ApplicationForm
   has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors,
-           prepopulate: true, on_assign: :replace
+           prepopulate: true
 
   before_validation do
     blank_managers = managers.select(&:empty?)
@@ -52,10 +52,6 @@ class CollectionForm < ApplicationForm
 
   attribute :druid, :string
   alias id druid
-
-  def persisted?
-    druid.present?
-  end
 
   attribute :lock, :string
 
