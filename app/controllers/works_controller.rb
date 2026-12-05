@@ -157,7 +157,7 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def work_params
-    params.expect(work: work_form_class.permitted_params)
+    work_form_class.params_from(params, required: true)
   end
 
   def review_form_params

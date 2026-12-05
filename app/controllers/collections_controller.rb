@@ -123,7 +123,7 @@ class CollectionsController < ApplicationController
   end
 
   def collection_params
-    params.expect(collection: CollectionForm.permitted_params)
+    CollectionForm.params_from(params, required: true)
   end
 
   def update_collection_params

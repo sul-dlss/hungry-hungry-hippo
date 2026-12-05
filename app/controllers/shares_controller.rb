@@ -33,12 +33,9 @@ class SharesController < ApplicationController
     @work = Work.find_by!(druid: params.expect(:work_druid))
   end
 
+  # Without any shares, the form submits no work_share params, which params_from reads as no shares.
   def share_params
-    if params.include?(:work_share)
-      params.expect(work_share: WorkShareForm.permitted_params)
-    else
-      { shares_attributes: [] }
-    end
+    WorkShareForm.params_from(params)
   end
 
   # Updates the shares of a work based on the provided form.
