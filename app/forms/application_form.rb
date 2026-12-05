@@ -3,14 +3,6 @@
 # The base class for all form classes
 class ApplicationForm < Voids::Base
   class << self
-    FORM_CLASS_SUFFIX = 'Form'
-
-    # Remove the "Form" suffix from the class name. This allows Rails magic such
-    # as route paths.
-    def model_name
-      ActiveModel::Name.new(self, nil, to_s.delete_suffix(FORM_CLASS_SUFFIX))
-    end
-
     # Override in subclasses if needed, e.g., to prevent the 'druid' param from being permitted
     def immutable_attributes
       []
