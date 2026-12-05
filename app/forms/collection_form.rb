@@ -2,13 +2,14 @@
 
 # Form for a Collection
 class CollectionForm < ApplicationForm
-  has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors
+  has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors,
+           prepopulate: true
 
   before_validation do
     blank_managers = managers.select(&:empty?)
     next if blank_managers.empty?
 
-    self.managers = managers - blank_managers
+    self.managers = managers.to_a - blank_managers
   end
   validates :managers,
             length: {
@@ -20,7 +21,7 @@ class CollectionForm < ApplicationForm
     blank_reviewers = reviewers.select(&:empty?)
     next if blank_reviewers.empty?
 
-    self.reviewers = reviewers - blank_reviewers
+    self.reviewers = reviewers.to_a - blank_reviewers
   end
 
   before_validation if: :review_enabled do
@@ -42,7 +43,7 @@ class CollectionForm < ApplicationForm
     blank_contributors = contributors.select(&:empty?)
     next if blank_contributors.empty?
 
-    self.contributors = contributors - blank_contributors
+    self.contributors = contributors.to_a - blank_contributors
   end
 
   def self.immutable_attributes
@@ -51,10 +52,6 @@ class CollectionForm < ApplicationForm
 
   attribute :druid, :string
   alias id druid
-
-  def persisted?
-    druid.present?
-  end
 
   attribute :lock, :string
 
@@ -104,9 +101,7 @@ class CollectionForm < ApplicationForm
               message: I18n.t('collection_form.fields.provided_custom_rights_statement.validations.blank')
             },
             if: -> { custom_rights_statement_option == 'provided' }
-  before_validation do
-    self.provided_custom_rights_statement = LinebreakSupport.normalize(provided_custom_rights_statement)
-  end
+  normalizes :provided_custom_rights_statement, with: ->(statement) { LinebreakSupport.normalize(statement) }
 
   attribute :custom_rights_statement_instructions, :string
   validates :custom_rights_statement_instructions,
@@ -116,9 +111,7 @@ class CollectionForm < ApplicationForm
             if: lambda {
               custom_rights_statement_option == 'depositor_selects'
             }
-  before_validation do
-    self.custom_rights_statement_instructions = LinebreakSupport.normalize(custom_rights_statement_instructions)
-  end
+  normalizes :custom_rights_statement_instructions, with: ->(instructions) { LinebreakSupport.normalize(instructions) }
 
   attribute :release_option, :string, default: 'immediate'
   validates :release_option,
@@ -147,12 +140,10 @@ class CollectionForm < ApplicationForm
   attribute :email_depositors_status_changed, :boolean, default: true
 
   attribute :work_type, :string
-  before_validation do
-    self.work_type = work_type.presence
-  end
+  normalizes :work_type, with: ->(work_type) { work_type.presence }
 
   attribute :work_subtypes, array: true, default: -> { [] }
-  before_validation { work_subtypes.compact_blank! }
+  normalizes :work_subtypes, with: ->(work_subtypes) { Array(work_subtypes).compact_blank }
 
   attribute :works_contact_email, :string
   validates :works_contact_email, format: {

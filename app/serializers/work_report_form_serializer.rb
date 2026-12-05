@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Serializer for WorkReportForm
+# Legacy deserializer (see ApplicationSerializer) for WorkReportForm
 class WorkReportFormSerializer < ApplicationSerializer
-  private
-
   def klass
     Admin::WorkReportForm
   end

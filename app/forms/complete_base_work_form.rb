@@ -9,7 +9,7 @@ class CompleteBaseWorkForm < BaseWorkForm
     blank_keywords = keywords.select(&:empty?)
     next if blank_keywords.empty? || blank_keywords.length == keywords.length
 
-    self.keywords = keywords - blank_keywords
+    self.keywords = keywords.to_a - blank_keywords
   end
 
   before_validation do
@@ -17,7 +17,7 @@ class CompleteBaseWorkForm < BaseWorkForm
     next if blank_contact_emails.empty?
     next if blank_contact_emails.length == contact_emails.length && works_contact_email.blank?
 
-    self.contact_emails = (contact_emails - blank_contact_emails)
+    self.contact_emails = contact_emails.to_a - blank_contact_emails
   end
 
   validates :abstract,

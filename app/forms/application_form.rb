@@ -1,28 +1,30 @@
 # frozen_string_literal: true
 
 # The base class for all form classes
-class ApplicationForm
-  include ActiveModel::NestedAttributes
-
+class ApplicationForm < Voids::Base
   class << self
-    FORM_CLASS_SUFFIX = 'Form'
-
-    # Remove the "Form" suffix from the class name. This allows Rails magic such
-    # as route paths.
-    def model_name
-      ActiveModel::Name.new(self, nil, to_s.delete_suffix(FORM_CLASS_SUFFIX))
-    end
-
     # Override in subclasses if needed, e.g., to prevent the 'druid' param from being permitted
     def immutable_attributes
       []
     end
 
-    # Use in controllers to validate expected parameters for forms
+    # Use in controllers to validate expected parameters for forms.
+    # Nested attributes list the nested form's own permitted params, e.g.,
+    # `contributors_attributes: [:first_name, ..., { affiliations_attributes: [...] }]`.
     def permitted_params
-      user_editable_attributes.tap do |attrs|
-        attrs << nested_attributes if defined?(nested_attributes)
-      end
+      user_editable_attributes + nested_association_attributes
+    end
+
+    # Use in controllers to read the form's submitted params: {} if absent, or, if required, a
+    # 400 Bad Request (ActionController::ParameterMissing).
+    # permit rather than expect, since expect drops fields_for nested attributes.
+    def params_from(params, required: false)
+      param_key = model_name.param_key
+      form_params = required ? params.require(param_key) : params.fetch(param_key, {})
+      # A malformed submission (e.g., `work=invalid`) is a 400, as with params.expect.
+      raise ActionController::ParameterMissing, param_key unless form_params.is_a?(ActionController::Parameters)
+
+      form_params.permit(permitted_params)
     end
 
     private
@@ -35,15 +37,22 @@ class ApplicationForm
         type_for_attribute(attribute_name).type.nil? ? { attribute_name => [] } : attribute_name
       end
     end
-  end
 
-  # NOTE: Override in subclasses if needed, e.g., to change when a form is considered empty
-  def empty?
-    attributes.all? { |_name, value| value.blank? }
+    # Associations whose target class does not respond to permitted_params are not
+    # user-editable via forms and are skipped.
+    def nested_association_attributes
+      associations.filter_map do |association_name, association|
+        target_class = association[:class_name].constantize
+        next unless target_class.respond_to?(:permitted_params)
+
+        { "#{association_name}_attributes": target_class.permitted_params }
+      end
+    end
   end
 
   # @return [Array<String>] a list of validation errors for this form and any nested forms.
-  #   The errors are formatted as "<model name> <attribute>: <error_type>".
+  #   The errors are formatted as "<model name> <attribute>: <error_type>", where nested
+  #   errors are keyed by association and index, e.g., "Work contributors[0].first_name: ...".
   #   This method is primarily intended for reporting validation errors to Ahoy.
   def loggable_errors
     errors.map { |error| "#{model_name} #{error.attribute}: #{error.type}" }

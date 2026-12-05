@@ -4,6 +4,9 @@
 # All attributes should be added here (instead of subclasses) so that mappers
 # don't need to know about subclasses.
 class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
+  # Every Work form subclass routes, and names its params, as a Work.
+  model_name_for :work
+
   STANFORD_UNIVERSITY = 'Stanford University'
   ARTICLE_VERSION_IDENTIFICATION_OPTIONS = [
     'Author submitted version',
@@ -11,16 +14,15 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
     'Final published version of the work'
   ].freeze
 
-  has_many :related_works, minimum_rows: 1, render_if_empty: true
-  has_many :contact_emails, :contributors, :keywords
-  has_one :publication_date, :create_date_single, :create_date_range_from, :create_date_range_to, render_if_empty: true
+  has_many :related_works, :contact_emails, :contributors, :keywords, prepopulate: true
+  has_one :publication_date, :create_date_single, :create_date_range_from, :create_date_range_to, prepopulate: true
 
   # At least one contributor is required.
   before_validation do
     blank_contributors = contributors.select(&:empty?)
     next if blank_contributors.empty? || blank_contributors.length == contributors.length
 
-    self.contributors = contributors - blank_contributors
+    self.contributors = contributors.to_a - blank_contributors
   end
 
   with_options if: -> { create_date_type == 'range' && create_date_range_from.valid? && create_date_range_to.valid? } do
@@ -34,10 +36,6 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
 
   attribute :druid, :string
   alias id druid
-
-  def persisted?
-    druid.present?
-  end
 
   attribute :collection_druid, :string
 
@@ -60,6 +58,9 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
                 I18n.t('work_form.fields.abstract.validations.too_long', count: data[:count])
               end
             }
+  # Normalized when validating rather than with `normalizes` (on assignment): the abstract comes from
+  # Cocina when building the form, and normalizing it then would make the roundtrip check fail, so
+  # the work could not be edited.
   before_validation do
     self.abstract = LinebreakSupport.normalize(abstract)
   end
@@ -69,12 +70,10 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
   attribute :license, :string
 
   attribute :work_type, :string
-  before_validation do
-    self.work_type = work_type.presence
-  end
+  normalizes :work_type, with: ->(work_type) { work_type.presence }
 
   attribute :work_subtypes, array: true, default: -> { [] }
-  before_validation { work_subtypes.compact_blank! }
+  normalizes :work_subtypes, with: ->(work_subtypes) { Array(work_subtypes).compact_blank }
   validate :music_subtypes, if: -> { work_type == WorkType::MUSIC }
   validate :mixed_materials_subtypes, if: -> { work_type == WorkType::MIXED_MATERIALS }
 
@@ -128,9 +127,8 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
   attribute :max_release_date, :date
 
   attribute :custom_rights_statement, :string
-  before_validation do
-    self.custom_rights_statement = LinebreakSupport.normalize(custom_rights_statement)
-  end
+  # Safe on assignment: the value mapped from Cocina is already normalized (TermsOfUseSupport).
+  normalizes :custom_rights_statement, with: ->(statement) { LinebreakSupport.normalize(statement) }
 
   attribute :doi_option, :string, default: 'yes'
   validates :doi_option,

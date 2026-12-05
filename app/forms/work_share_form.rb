@@ -2,5 +2,5 @@
 
 # Form for a Work's shares
 class WorkShareForm < ApplicationForm
-  has_many :shares
+  has_many :shares, prepopulate: true
 end
