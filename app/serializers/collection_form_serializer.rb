@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Serializer for CollectionForm
+# Legacy deserializer (see ApplicationSerializer) for CollectionForm
 class CollectionFormSerializer < ApplicationSerializer
-  private
-
   def klass
     CollectionForm
   end

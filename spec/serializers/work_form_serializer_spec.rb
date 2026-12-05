@@ -81,28 +81,18 @@ RSpec.describe WorkFormSerializer do
   end
 
   describe '#serialize?' do
-    context 'with a Work Form' do
-      it 'returns true' do
-        expect(described_class.serialize?(WorkForm.new)).to be true
-      end
-    end
-
-    context 'with something other than a Work Form' do
-      it 'returns false' do
-        expect(described_class.serialize?(ApplicationForm.new)).to be false
-      end
-    end
-  end
-
-  describe '#serialize' do
-    it 'serializes a Work Form' do
-      expect(described_class.serialize(work_form)).to eq(serialized_form)
+    it 'returns false, since FormSerializer now serializes forms' do
+      expect(described_class.serialize?(WorkForm.new)).to be false
     end
   end
 
   describe '#deserialize' do
-    it 'deserializes a Work Form' do
+    it 'deserializes a Work Form serialized in the legacy format' do
       expect(described_class.deserialize(serialized_form)).to equal_form(work_form)
+    end
+
+    it 'deserializes it through ActiveJob, as for a job enqueued before FormSerializer' do
+      expect(ActiveJob::Arguments.deserialize([serialized_form]).first).to equal_form(work_form)
     end
   end
 end
