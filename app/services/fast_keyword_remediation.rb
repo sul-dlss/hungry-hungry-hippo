@@ -28,9 +28,10 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
   # @param lane_id [String] accessioning lane
   # @param druids [Array<String>] limit to these druids (empty for all)
   # @param limit [Integer, nil] maximum number of druids to process
+  # @param offset [Integer] number of druids (in CSV order) to pass over before processing
   # @param output [IO] where progress is printed
   def initialize(csv_path:, report_path:, write: false, user_name: nil, close_match: 'skip', # rubocop:disable Metrics/ParameterLists
-                 lane_id: 'low', druids: [], limit: nil, output: $stdout)
+                 lane_id: 'low', druids: [], limit: nil, offset: 0, output: $stdout)
     raise ArgumentError, "close_match must be one of #{ACTIONS.join(', ')}" unless ACTIONS.include?(close_match)
     raise ArgumentError, 'user_name is required when writing' if write && user_name.blank?
 
@@ -42,6 +43,7 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
     @lane_id = lane_id
     @druids = druids
     @limit = limit
+    @offset = offset
     @output = output
   end
 
@@ -56,7 +58,7 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   private
 
-  attr_reader :csv_path, :report_path, :write, :user_name, :close_match, :lane_id, :druids, :limit, :output
+  attr_reader :csv_path, :report_path, :write, :user_name, :close_match, :lane_id, :druids, :limit, :offset, :output
 
   def rows
     @rows ||= CSV.read(csv_path, headers: true, encoding: 'bom|utf-8').map do |csv_row|
@@ -85,7 +87,8 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   def select_druids(grouped)
     grouped = grouped.slice(*druids) if druids.present?
-    limit ? grouped.first(limit).to_h : grouped
+    selected = grouped.drop(offset)
+    (limit ? selected.first(limit) : selected).to_h
   end
 
   def remediate(druid:, rows:)

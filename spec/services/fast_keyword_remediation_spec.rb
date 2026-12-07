@@ -6,7 +6,7 @@ RSpec.describe FastKeywordRemediation do
   include WorkMappingFixtures
 
   subject(:results) do
-    described_class.call(csv_path:, report_path:, write:, user_name: 'jdoe', close_match:, output:)
+    described_class.call(csv_path:, report_path:, write:, user_name: 'jdoe', close_match:, offset:, output:)
   end
 
   let(:dir) { Dir.mktmpdir }
@@ -21,6 +21,7 @@ RSpec.describe FastKeywordRemediation do
   let(:extra_values) { [] }
   let(:row_count) { 1 }
   let(:bom) { '' }
+  let(:offset) { 0 }
 
   let(:cocina_object) { dro_with_metadata_fixture }
   let(:version_status) { build(:openable_version_status) }
@@ -176,6 +177,15 @@ RSpec.describe FastKeywordRemediation do
 
     it 'skips it' do
       expect(results.map(&:status)).to eq(['skipped_not_an_h3_work'])
+    end
+  end
+
+  context 'when the offset is past the druid' do
+    let(:offset) { 1 }
+
+    it 'does not process it' do
+      expect(results.map(&:status)).to eq(['not_selected'])
+      expect(Sdr::Repository).not_to have_received(:find)
     end
   end
 

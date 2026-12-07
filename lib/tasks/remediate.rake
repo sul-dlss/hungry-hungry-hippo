@@ -3,7 +3,8 @@
 # Temporary: see FastKeywordRemediation. Dry run unless WRITE=true.
 #
 #   bin/rake "remediate:fast_keywords[tmp/Mismatches.csv]"
-#   WRITE=true SUNETID=jdoe LIMIT=50 bin/rake "remediate:fast_keywords[tmp/Mismatches.csv]"
+#   WRITE=true SUNETID=jdoe LIMIT=50 OFFSET=0 bin/rake "remediate:fast_keywords[tmp/Mismatches.csv]"
+#   WRITE=true SUNETID=jdoe LIMIT=50 OFFSET=50 bin/rake "remediate:fast_keywords[tmp/Mismatches.csv]"
 #
 # Options (environment variables):
 #   WRITE=true          save and accession (default: dry run)
@@ -11,6 +12,7 @@
 #   CLOSE_MATCH=skip    action for "Close match" rows: skip (default), strip or relabel
 #   DRUIDS=ab123cd4567,ef890gh1234  only these druids
 #   LIMIT=50            at most this many druids
+#   OFFSET=50           pass over this many druids first (CSV order), for the next batch
 #   LANE=low            accessioning lane (default: low)
 #   REPORT=path.csv     per-row report (default: tmp/fast_keyword_remediation_<timestamp>.csv)
 namespace :remediate do
@@ -28,7 +30,8 @@ namespace :remediate do
       close_match: ENV.fetch('CLOSE_MATCH', 'skip'),
       lane_id: ENV.fetch('LANE', 'low'),
       druids: ENV.fetch('DRUIDS', '').split(',').map { |druid| druid.strip.delete_prefix('druid:') }.compact_blank,
-      limit: ENV['LIMIT'].presence&.to_i
+      limit: ENV['LIMIT'].presence&.to_i,
+      offset: ENV.fetch('OFFSET', '0').to_i
     )
   end
 end
