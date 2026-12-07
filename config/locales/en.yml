@@ -37,9 +37,9 @@ en:
     # To hide dashboard banner, set to ''.
     # Banners can include links, e.g., "Email <a href="mailto:sdr-contact@lists.stanford.edu" >sdr-contact@lists.stanford.edu</a> to volunteer!"
     home_html: >-
-      ALERT: We are currently unable to add new depositors, reviewers, or managers to collections. Users are also unable to share in-progress deposits. All other functionality, including depositing new works, is unaffected. 
+      ALERT: We are currently unable to add new depositors, reviewers, or managers to collections. Users are also unable to share in-progress deposits. All other functionality, including depositing new works, is unaffected.
     dashboard_html: >-
-      ALERT: We are currently unable to add new depositors, reviewers, or managers to collections. Users are also unable to share in-progress deposits. All other functionality, including depositing new works, is unaffected. 
+      ALERT: We are currently unable to add new depositors, reviewers, or managers to collections. Users are also unable to share in-progress deposits. All other functionality, including depositing new works, is unaffected.
   access:
     stanford: 'Stanford Community'
     world: 'Everyone'
