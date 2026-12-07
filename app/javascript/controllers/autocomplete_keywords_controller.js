@@ -28,6 +28,7 @@ export default class extends Controller {
   // it runs -- relying on it would leave a window where a FAST selection that's
   // being edited away still has stale uri/cocina_type.
   clear () {
+    this.valueTarget.value = ''
     this.uriTarget.value = ''
     this.typeTarget.value = ''
   }
