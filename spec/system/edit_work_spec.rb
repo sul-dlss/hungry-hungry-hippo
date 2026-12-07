@@ -183,6 +183,32 @@ RSpec.describe 'Edit a work' do
                                                               review: false).count).to eq(1)
   end
 
+  it 'does not retain FAST metadata on a keyword that is cleared manually' do
+    visit edit_work_path(druid, tab: 'title')
+    find('.nav-link', text: with_required_tab_mark('Abstract and keywords')).click
+
+    # An existing keyword's FAST metadata must survive a fresh page load untouched.
+    expect(find_by_id('work_keywords_attributes_0_uri', visible: false).value).to eq('http://id.worldcat.org/fast/832383/')
+    expect(find_by_id('work_keywords_attributes_0_cocina_type', visible: false).value).to eq('topic')
+
+    fill_in('work_keywords_attributes_1_text', with: query)
+    find('li.list-group-item', text: 'Tearooms').click
+
+    expect(find_by_id('work_keywords_attributes_1_uri', visible: false).value).to eq('http://id.worldcat.org/fast/1144712')
+    expect(find_by_id('work_keywords_attributes_1_cocina_type', visible: false).value).to eq('topic')
+
+    # Simulate clearing the selected FAST term by backspacing instead of using the trash can.
+    fill_in('work_keywords_attributes_1_text', with: '')
+    expect(find_by_id('work_keywords_attributes_1_uri', visible: false).value).to be_blank
+    expect(find_by_id('work_keywords_attributes_1_cocina_type', visible: false).value).to be_blank
+
+    # Type a free-text keyword (reusing the stubbed query text, but without selecting a suggestion this time).
+    fill_in('work_keywords_attributes_1_text', with: query)
+
+    expect(find_by_id('work_keywords_attributes_1_uri', visible: false).value).to be_blank
+    expect(find_by_id('work_keywords_attributes_1_cocina_type', visible: false).value).to be_blank
+  end
+
   context 'when rejected' do
     before do
       work.request_review!
