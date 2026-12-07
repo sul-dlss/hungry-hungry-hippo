@@ -8,7 +8,7 @@ class ContributorForm < ApplicationForm
     blank_affiliations = affiliations.select(&:empty?)
     next if blank_affiliations.empty?
 
-    self.affiliations = affiliations.to_a - blank_affiliations
+    self.affiliations = affiliations - blank_affiliations
   end
 
   attribute :first_name, :string
