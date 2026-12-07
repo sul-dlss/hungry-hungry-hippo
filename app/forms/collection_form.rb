@@ -9,7 +9,7 @@ class CollectionForm < ApplicationForm
     blank_managers = managers.select(&:empty?)
     next if blank_managers.empty?
 
-    self.managers = managers.to_a - blank_managers
+    self.managers = managers - blank_managers
   end
   validates :managers,
             length: {
@@ -21,7 +21,7 @@ class CollectionForm < ApplicationForm
     blank_reviewers = reviewers.select(&:empty?)
     next if blank_reviewers.empty?
 
-    self.reviewers = reviewers.to_a - blank_reviewers
+    self.reviewers = reviewers - blank_reviewers
   end
 
   before_validation if: :review_enabled do
@@ -43,7 +43,7 @@ class CollectionForm < ApplicationForm
     blank_contributors = contributors.select(&:empty?)
     next if blank_contributors.empty?
 
-    self.contributors = contributors.to_a - blank_contributors
+    self.contributors = contributors - blank_contributors
   end
 
   def self.immutable_attributes

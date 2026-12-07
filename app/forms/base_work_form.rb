@@ -22,7 +22,7 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
     blank_contributors = contributors.select(&:empty?)
     next if blank_contributors.empty? || blank_contributors.length == contributors.length
 
-    self.contributors = contributors.to_a - blank_contributors
+    self.contributors = contributors - blank_contributors
   end
 
   with_options if: -> { create_date_type == 'range' && create_date_range_from.valid? && create_date_range_to.valid? } do
