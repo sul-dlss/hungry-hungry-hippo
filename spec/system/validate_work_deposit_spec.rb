@@ -115,7 +115,8 @@ RSpec.describe 'Validate a work deposit' do
 
     # Add a blank contributor. It will be ignored.
     click_link_or_button('Add another contributor')
-    expect(page).to have_css('.form-instance', count: 3)
+    # Two contributors, each with a blank affiliation (prepopulated when the form renders)
+    expect(page).to have_css('.form-instance', count: 4)
 
     # Abstract is marked invalid
     find('.nav-link.is-invalid', text: with_required_tab_mark('Abstract and keywords')).click

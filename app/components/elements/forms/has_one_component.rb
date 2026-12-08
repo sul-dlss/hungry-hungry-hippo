@@ -15,6 +15,8 @@ module Elements
         @legend_classes = legend_classes
         @fieldset_classes = fieldset_classes
         @form_component_args = form_component_args
+        # Builds the nested form when its association is declared with `prepopulate:` (see HasManyComponent).
+        form.object.prepopulate!
         super()
       end
 
