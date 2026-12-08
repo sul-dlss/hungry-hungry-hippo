@@ -12,11 +12,6 @@ module Admin
     attribute :content_id, :integer
     attribute :work_form
 
-    # Set by the controller, not submitted.
-    def self.immutable_attributes
-      [:work_form]
-    end
-
     def collection
       return @collection if defined?(@collection)
 
