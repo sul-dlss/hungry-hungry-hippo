@@ -68,7 +68,7 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
   normalizes :work_type, with: ->(work_type) { work_type.presence }
 
   attribute :work_subtypes, array: true, default: -> { [] }
-  normalizes :work_subtypes, with: ->(work_subtypes) { Array(work_subtypes).compact_blank }
+  normalizes_array_compact_blank :work_subtypes
   validate :music_subtypes, if: -> { work_type == WorkType::MUSIC }
   validate :mixed_materials_subtypes, if: -> { work_type == WorkType::MIXED_MATERIALS }
 
