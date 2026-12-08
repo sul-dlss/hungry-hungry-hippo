@@ -6,5 +6,10 @@ module Admin
     attribute :sunetid, :string
     attribute :work_form
     attribute :content_id, :integer
+
+    # Set by the controller, not submitted.
+    def self.immutable_attributes
+      [:work_form]
+    end
   end
 end

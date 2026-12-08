@@ -5,24 +5,14 @@ class CollectionForm < ApplicationForm
   has_many :related_links, :contact_emails, :managers, :depositors, :reviewers, :contributors,
            prepopulate: true
 
-  before_validation do
-    blank_managers = managers.select(&:empty?)
-    next if blank_managers.empty?
-
-    self.managers = managers - blank_managers
-  end
+  prunes_blank :managers
   validates :managers,
             length: {
               minimum: 1,
               message: I18n.t('collection_form.fields.managers.validations.minimum')
             }
 
-  before_validation do
-    blank_reviewers = reviewers.select(&:empty?)
-    next if blank_reviewers.empty?
-
-    self.reviewers = reviewers - blank_reviewers
-  end
+  prunes_blank :reviewers
 
   before_validation if: :review_enabled do
     next if reviewers.present?
@@ -39,12 +29,7 @@ class CollectionForm < ApplicationForm
             },
             if: -> { review_enabled }
 
-  before_validation do
-    blank_contributors = contributors.select(&:empty?)
-    next if blank_contributors.empty?
-
-    self.contributors = contributors - blank_contributors
-  end
+  prunes_blank :contributors
 
   def self.immutable_attributes
     ['druid']

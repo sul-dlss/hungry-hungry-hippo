@@ -4,12 +4,7 @@
 class ContributorForm < ApplicationForm
   has_many :affiliations, prepopulate: true
 
-  before_validation do
-    blank_affiliations = affiliations.select(&:empty?)
-    next if blank_affiliations.empty?
-
-    self.affiliations = affiliations - blank_affiliations
-  end
+  prunes_blank :affiliations
 
   attribute :first_name, :string
   attribute :last_name, :string

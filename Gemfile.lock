@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/sul-dlss/voids.git
-  revision: 8e38c8c8d385ca65d2aded4ee37ebbcd8e1cfa2f
+  revision: 3fe8d61a44e846f5f5872ef16f05f52196f50f93
   branch: voids-4-0
   specs:
     voids (4.0.0)
