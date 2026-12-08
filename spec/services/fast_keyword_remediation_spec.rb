@@ -176,9 +176,15 @@ RSpec.describe FastKeywordRemediation do
 
     before { work.destroy! }
 
-    it 'fixes it' do
+    it 'removes the FAST link but keeps the type' do
       expect(results.map(&:status)).to eq(['fixed'])
-      expect(Sdr::Repository).to have_received(:update)
+
+      expect(Sdr::Repository).to have_received(:update) do |args|
+        subject = biology.call(args[:cocina_object])
+        expect(subject.uri).to be_nil
+        expect(subject.source).to be_nil
+        expect(subject.type).to eq('topic')
+      end
     end
   end
 
