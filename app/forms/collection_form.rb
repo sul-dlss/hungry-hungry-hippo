@@ -128,7 +128,7 @@ class CollectionForm < ApplicationForm
   normalizes :work_type, with: ->(work_type) { work_type.presence }
 
   attribute :work_subtypes, array: true, default: -> { [] }
-  normalizes :work_subtypes, with: ->(work_subtypes) { Array(work_subtypes).compact_blank }
+  normalizes_array_compact_blank :work_subtypes
 
   attribute :works_contact_email, :string
   validates :works_contact_email, format: {
