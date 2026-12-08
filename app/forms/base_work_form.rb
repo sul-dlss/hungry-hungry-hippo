@@ -18,12 +18,7 @@ class BaseWorkForm < ApplicationForm # rubocop:disable Metrics/ClassLength
   has_one :publication_date, :create_date_single, :create_date_range_from, :create_date_range_to, prepopulate: true
 
   # At least one contributor is required.
-  before_validation do
-    blank_contributors = contributors.select(&:empty?)
-    next if blank_contributors.empty? || blank_contributors.length == contributors.length
-
-    self.contributors = contributors - blank_contributors
-  end
+  prunes_blank :contributors, keep_all_if_all_blank: true
 
   with_options if: -> { create_date_type == 'range' && create_date_range_from.valid? && create_date_range_to.valid? } do
     validate :create_date_range_complete
