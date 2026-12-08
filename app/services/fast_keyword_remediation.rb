@@ -4,22 +4,21 @@ require 'csv'
 
 # Temporary remediation for https://github.com/sul-dlss/hungry-hungry-hippo/issues/2456:
 # removes FAST links from subjects whose value doesn't match the linked FAST term.
-# Works on any SDR object, not just works deposited through this app.
+# Assumes every object is a self-deposit (Hydrus, H2 or H3), so every FAST subject came from a
+# depositor's autocomplete pick. Objects not in this app's database are still fixed in SDR.
 #
 # Reads the "Mismatches" sheet of FAST_subject_mismatches.xlsx exported as CSV.
 class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
   VERSION_DESCRIPTION = 'Removed incorrect FAST subject links'
   ACTIONS = %w[strip relabel skip].freeze
   DEFAULT_ACTIONS = { 'No match' => 'strip', 'Partial match' => 'strip', 'Close match' => 'strip' }.freeze
-  # H3 sets type only from the FAST term picked, so it's as wrong as the link. Elsewhere it may
-  # have been catalogued on purpose, so keep it.
-  H3_STRIP_KEYS = %i[uri source type].freeze
-  OTHER_STRIP_KEYS = %i[uri source].freeze
-  REPORT_HEADERS = %w[druid value uri match action status new_value message].freeze
+  # Self-deposit sets type only from the FAST term picked, so it's as wrong as the link.
+  STRIP_KEYS = %i[uri source type].freeze
+  REPORT_HEADERS = %w[druid value uri match action h3_work status new_value message].freeze
 
   class VersionLeftOpenError < StandardError; end
 
-  Row = Struct.new(:druid, :value, :uri, :label, :match, :action, :status, :new_value, :message)
+  Row = Struct.new(:druid, :value, :uri, :label, :match, :action, :h3_work, :status, :new_value, :message)
 
   def self.call(...)
     new(...).call
@@ -94,24 +93,31 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
   end
 
   def remediate(druid:, rows:)
+    work = find_work(druid:, rows:)
     skipped, actionable = rows.partition { |row| row.action == 'skip' }
     mark(skipped, 'skipped_by_action')
     return if actionable.empty?
 
-    work = Work.find_by(druid: "druid:#{druid}")
     skip_reason = skip_reason_for(druid:, work:)
     return mark(actionable, skip_reason) if skip_reason
 
-    fix(druid:, rows: actionable, strip_keys: work ? H3_STRIP_KEYS : OTHER_STRIP_KEYS)
+    fix(druid:, rows: actionable)
   rescue VersionLeftOpenError => e
     mark(attempted(actionable), 'error_version_left_open', e.message)
   rescue StandardError => e
     mark(attempted(actionable), 'error', e.message)
   end
 
-  def fix(druid:, rows:, strip_keys:)
+  # Notes on each row whether the object is in this app's database, which the report shows.
+  def find_work(druid:, rows:)
+    Work.find_by(druid: "druid:#{druid}").tap do |work|
+      rows.each { |row| row.h3_work = work ? 'yes' : 'no' }
+    end
+  end
+
+  def fix(druid:, rows:)
     cocina_object = Sdr::Repository.find(druid: "druid:#{druid}")
-    updated_cocina_object = apply(cocina_object:, rows:, strip_keys:)
+    updated_cocina_object = apply(cocina_object:, rows:)
     return if rows.none? { |row| row.status == 'fixed' }
 
     print_diff(druid:, before: cocina_object, after: updated_cocina_object)
@@ -133,21 +139,21 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   # Matches subjects on exact value and FAST URI (ignoring a trailing slash) so a subject
   # the depositor has changed since the report was made is left alone.
-  def apply(cocina_object:, rows:, strip_keys:)
+  def apply(cocina_object:, rows:)
     params = Cocina::Models.without_metadata(cocina_object).to_h
     subjects = params.dig(:description, :subject) || []
     # Match against the subjects as they were, so an earlier row's edit can't hide a later row's match.
     originals = subjects.map(&:dup)
 
-    rows.each { |row| apply_row(subjects:, originals:, row:, strip_keys:) }
+    rows.each { |row| apply_row(subjects:, originals:, row:) }
     Cocina::Models.with_metadata(Cocina::Models.build(params), cocina_object.lock)
   end
 
-  def apply_row(subjects:, originals:, row:, strip_keys:)
+  def apply_row(subjects:, originals:, row:)
     matches = subjects.select.with_index { |_subject, index| matches?(subject: originals[index], row:) }
     return mark([row], 'not_found_in_cocina') if matches.empty?
 
-    matches.each { |subject| edit(subject:, row:, strip_keys:) }
+    matches.each { |subject| edit(subject:, row:) }
     row.status = 'fixed'
     row.new_value = matches.first[:value]
   end
@@ -160,10 +166,10 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
     uri.to_s.strip.delete_suffix('/')
   end
 
-  def edit(subject:, row:, strip_keys:)
+  def edit(subject:, row:)
     case row.action
     when 'strip'
-      subject.except!(*strip_keys)
+      subject.except!(*STRIP_KEYS)
     when 'relabel'
       subject[:value] = row.label
     end

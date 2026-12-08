@@ -61,7 +61,8 @@ RSpec.describe FastKeywordRemediation do
     it 'writes a report' do
       results
       report = CSV.read(report_path, headers: true)
-      expect(report.first.to_h).to include('druid' => 'bc123df4567', 'action' => 'strip', 'status' => 'fixed')
+      expect(report.first.to_h).to include('druid' => 'bc123df4567', 'action' => 'strip', 'h3_work' => 'yes',
+                                           'status' => 'fixed')
     end
   end
 
@@ -176,14 +177,15 @@ RSpec.describe FastKeywordRemediation do
 
     before { work.destroy! }
 
-    it 'removes the FAST link but keeps the type' do
+    it 'removes the FAST link and type, and reports that it is not an H3 work' do
       expect(results.map(&:status)).to eq(['fixed'])
+      expect(results.map(&:h3_work)).to eq(['no'])
 
       expect(Sdr::Repository).to have_received(:update) do |args|
         subject = biology.call(args[:cocina_object])
         expect(subject.uri).to be_nil
         expect(subject.source).to be_nil
-        expect(subject.type).to eq('topic')
+        expect(subject.type).to be_nil
       end
     end
   end
