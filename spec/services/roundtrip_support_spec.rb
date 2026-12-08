@@ -35,6 +35,29 @@ RSpec.describe RoundtripSupport do
       end
     end
 
+    context 'when only the order of events is different' do
+      let(:original_cocina_object) do
+        cocina_object.new(description: cocina_object.description.new(event: cocina_object.description.event.reverse))
+      end
+
+      it 'returns false' do
+        expect(original_cocina_object.description.event).not_to eq(cocina_object.description.event)
+        expect(described_class.changed?(cocina_object:, original_cocina_object:)).to be false
+      end
+    end
+
+    context 'when an event is different' do
+      let(:original_cocina_object) do
+        events = cocina_object.description.event.dup
+        events[0] = events[0].new(type: 'copyright')
+        cocina_object.new(description: cocina_object.description.new(event: events))
+      end
+
+      it 'returns true' do
+        expect(described_class.changed?(cocina_object:, original_cocina_object:)).to be true
+      end
+    end
+
     context 'when the release date is a different date' do
       let(:original_cocina_object) { with_release_date(cocina_object, DateTime.parse('2027-06-11T00:00:00-07:00')) }
 
@@ -49,8 +72,9 @@ RSpec.describe RoundtripSupport do
       let(:cocina_object) { dro_with_structural_and_metadata_fixture(version: 1).new(cocinaVersion: '0.0.0') }
       let(:expected_cocina_object) do
         dro_with_structural_and_metadata_fixture.new(
-          # This is the deterministic form ordering.
-          description: dro_fixture.description.new(form: expected_form),
+          # This is the deterministic form and event ordering (deposit, publication, creation).
+          description: dro_fixture.description.new(form: expected_form,
+                                                   event: dro_fixture.description.event.values_at(0, 2, 1)),
           access: dro_fixture.access.new(
             embargo: dro_fixture.access.embargo.new(releaseDate: DateTime.new(2027, 6, 10))
           )

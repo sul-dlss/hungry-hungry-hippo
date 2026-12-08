@@ -42,16 +42,22 @@ class RoundtripSupport
   private_class_method :normalize_access_attrs
 
   def self.normalize_description_attrs(description_attrs:)
-    # Form ordering doesn't matter and may be re-ordered by Argo description updates.
-    # This provides deterministic ordering.
-    description_attrs[:form] = Array(description_attrs[:form]).sort_by do |h|
+    # Form and event ordering doesn't matter and may be re-ordered by Argo description updates
+    # or by the order in which H3 maps them. This provides deterministic ordering.
+    description_attrs[:form] = deterministic_sort(description_attrs[:form])
+    description_attrs[:event] = deterministic_sort(description_attrs[:event])
+    description_attrs
+  end
+  private_class_method :normalize_description_attrs
+
+  def self.deterministic_sort(hashes)
+    Array(hashes).sort_by do |h|
       h.to_a.sort_by do |k, v|
         [k.to_s, v.to_s]
       end.inspect
     end
-    description_attrs
   end
-  private_class_method :normalize_description_attrs
+  private_class_method :deterministic_sort
 
   # @param [Cocina::Models::DRO,Cocina::Models::Collection] cocina_object
   # @return [Boolean] true if the provided cocina object is the same as a cocina object retrieved from SDR.
