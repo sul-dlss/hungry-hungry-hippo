@@ -3,8 +3,12 @@
 module Admin
   # Admin form object for searching by druid
   class DruidSearchForm < ApplicationForm
-    before_validation :normalize_druid
     attribute :druid, :string
+    # Strips any whitespace the user may have inadvertently entered via a copy/paste, and adds the prefix.
+    normalizes :druid, with: lambda { |druid|
+      druid = druid.strip
+      druid.blank? || druid.starts_with?('druid:') ? druid : "druid:#{druid}"
+    }
     validate :collection_or_work_present
 
     def collection
@@ -17,14 +21,6 @@ module Admin
       return @work if defined?(@work)
 
       @work = Work.find_by(druid:)
-    end
-
-    def normalize_druid
-      druid.strip! # remove any trailing or leading whitespace the user may have inadvertently entered via a copy/paste
-
-      return if druid.starts_with?('druid:') || druid.blank?
-
-      self.druid = druid.prepend('druid:')
     end
 
     def collection_or_work_present

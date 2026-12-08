@@ -107,8 +107,6 @@ class CollectionPresenter < FormPresenter
   end
 
   def related_links
-    return ['None provided'] if collection_form.related_links.blank?
-
     collection_form.related_links.filter_map do |related_link|
       next if related_link.url.blank?
 

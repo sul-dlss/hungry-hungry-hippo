@@ -10,6 +10,8 @@ class ContactEmailForm < ApplicationForm
     message: I18n.t('validations.fields.contact_email.email.invalid')
   }
 
+  # Stripped when validating rather than with `normalizes` (on assignment): emails come from Cocina
+  # when building the form, and changing them then would make the roundtrip check fail.
   before_validation :strip_whitespace
 
   private

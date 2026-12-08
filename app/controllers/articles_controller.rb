@@ -95,7 +95,7 @@ class ArticlesController < ApplicationController
   end
 
   def article_form_params
-    params.expect(article: ArticleForm.permitted_params)
+    ArticleForm.params_from(params, required: true)
   end
 
   def perform_deposit(work:, work_form:)

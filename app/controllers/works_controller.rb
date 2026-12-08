@@ -94,7 +94,6 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
       handle_no_changes_or_invalid
       set_license_presenter
       set_presenter
-      @work_form.seed_for_form_render!
       set_tab_form_presenter
       render edit_form_view, status: :unprocessable_content
     end
@@ -157,7 +156,7 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def work_params
-    params.expect(work: work_form_class.permitted_params)
+    work_form_class.params_from(params, required: true)
   end
 
   def review_form_params
@@ -185,7 +184,6 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
                                        version_description:, collection: @collection,
                                        work_form_class:,
                                        github_deposit_enabled: @work.github_deposit_enabled)
-                                 .seed_for_form_render!
   end
 
   def doi_assigned?
@@ -259,7 +257,6 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
       end
       work_form.max_release_date = @collection.max_release_date if @collection.depositor_selects_release_option?
     end
-      .seed_for_form_render!
   end
 
   def perform_deposit(work:)
@@ -316,10 +313,11 @@ class WorksController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   def mark_collection_required_contributors
     collection_contributors = @collection.contributors.map do |contributor|
-      ContributorForm.new(Form::ContributorMapper.call(contributor:)).attributes.except('affiliations')
+      ContributorForm.new(Form::ContributorMapper.call(contributor:)).attributes.except('affiliations_attributes')
     end
     @work_form.contributors.each do |contributor|
-      contributor.collection_required = collection_contributors.include?(contributor.attributes.except('affiliations'))
+      contributor.collection_required =
+        collection_contributors.include?(contributor.attributes.except('affiliations_attributes'))
     end
   end
 

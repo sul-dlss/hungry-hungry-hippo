@@ -23,7 +23,7 @@ class CollectionsController < ApplicationController
       # This gets rid of the default empty nested forms.
       reviewers_attributes: [],
       depositors_attributes: []
-    ).seed_for_form_render!
+    )
     set_tab_form_presenter
 
     render :form
@@ -54,7 +54,6 @@ class CollectionsController < ApplicationController
       DepositCollectionJob.perform_later(collection:, collection_form: @collection_form, current_user:)
       redirect_to wait_collections_path(collection.id)
     else
-      add_blank_contributor
       set_tab_form_presenter
       render :form, status: :unprocessable_content
     end
@@ -70,7 +69,6 @@ class CollectionsController < ApplicationController
       DepositCollectionJob.perform_later(collection: @collection, collection_form: @collection_form, current_user:)
       redirect_to wait_collections_path(@collection.id)
     else
-      add_blank_contributor
       set_tab_form_presenter
       render :form, status: :unprocessable_content
     end
@@ -123,7 +121,7 @@ class CollectionsController < ApplicationController
   end
 
   def collection_params
-    params.expect(collection: CollectionForm.permitted_params)
+    CollectionForm.params_from(params, required: true)
   end
 
   def update_collection_params
@@ -141,7 +139,6 @@ class CollectionsController < ApplicationController
   def set_collection_form_from_cocina
     @cocina_object = Sdr::Repository.find(druid: params.expect(:druid))
     @collection_form = Form::CollectionMapper.call(cocina_object: @cocina_object, collection: @collection)
-                                             .seed_for_form_render!
   end
 
   def set_status
@@ -158,10 +155,6 @@ class CollectionsController < ApplicationController
   def set_presenter
     @collection_presenter = CollectionPresenter.new(collection: @collection, collection_form: @collection_form,
                                                     version_status: @version_status)
-  end
-
-  def add_blank_contributor
-    @collection_form.contributors_attributes = [{}] if @collection_form.contributors.empty?
   end
 
   def set_tab_form_presenter

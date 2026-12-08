@@ -1,3 +1,13 @@
+GIT
+  remote: https://github.com/sul-dlss/voids.git
+  revision: c517712a61e7f08e7e78fa1ea8558ada781e0388
+  branch: voids-4-0
+  specs:
+    voids (4.0.0)
+      activemodel (>= 6.0)
+      activesupport (>= 6.0)
+      zeitwerk
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -855,6 +865,7 @@ DEPENDENCIES
   validate_url
   vcr
   view_component
+  voids!
   web-console
   webmock
   whenever
