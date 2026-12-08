@@ -3,13 +3,14 @@
 require 'csv'
 
 # Temporary remediation for https://github.com/sul-dlss/hungry-hungry-hippo/issues/2456:
-# removes (or relabels) FAST links that were wrongly kept on free-text keywords.
+# removes FAST links from subjects whose value doesn't match the linked FAST term.
+# Works on any SDR object, not just works deposited through this app.
 #
 # Reads the "Mismatches" sheet of FAST_subject_mismatches.xlsx exported as CSV.
 class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
   VERSION_DESCRIPTION = 'Removed incorrect FAST subject links'
   ACTIONS = %w[strip relabel skip].freeze
-  DEFAULT_ACTIONS = { 'No match' => 'strip', 'Partial match' => 'strip' }.freeze
+  DEFAULT_ACTIONS = { 'No match' => 'strip', 'Partial match' => 'strip', 'Close match' => 'strip' }.freeze
   REPORT_HEADERS = %w[druid value uri match action status new_value message].freeze
 
   class VersionLeftOpenError < StandardError; end
@@ -24,22 +25,19 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
   # @param report_path [String] where to write the per-row report CSV
   # @param write [Boolean] false for a dry run that changes nothing
   # @param user_name [String] sunetid recorded on the SDR version and events
-  # @param close_match [String] action for "Close match" rows without an explicit Action column value
   # @param lane_id [String] accessioning lane
   # @param druids [Array<String>] limit to these druids (empty for all)
   # @param limit [Integer, nil] maximum number of druids to process
   # @param offset [Integer] number of druids (in CSV order) to pass over before processing
   # @param output [IO] where progress is printed
-  def initialize(csv_path:, report_path:, write: false, user_name: nil, close_match: 'skip', # rubocop:disable Metrics/ParameterLists
+  def initialize(csv_path:, report_path:, write: false, user_name: nil, # rubocop:disable Metrics/ParameterLists
                  lane_id: 'low', druids: [], limit: nil, offset: 0, output: $stdout)
-    raise ArgumentError, "close_match must be one of #{ACTIONS.join(', ')}" unless ACTIONS.include?(close_match)
     raise ArgumentError, 'user_name is required when writing' if write && user_name.blank?
 
     @csv_path = csv_path
     @report_path = report_path
     @write = write
     @user_name = user_name
-    @close_match = close_match
     @lane_id = lane_id
     @druids = druids
     @limit = limit
@@ -58,7 +56,7 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   private
 
-  attr_reader :csv_path, :report_path, :write, :user_name, :close_match, :lane_id, :druids, :limit, :offset, :output
+  attr_reader :csv_path, :report_path, :write, :user_name, :lane_id, :druids, :limit, :offset, :output
 
   def rows
     @rows ||= CSV.read(csv_path, headers: true, encoding: 'bom|utf-8').map do |csv_row|
@@ -73,7 +71,7 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   def action_for(csv_row)
     action = csv_row['Action'].to_s.strip.downcase.presence
-    action ||= csv_row.fetch('Match?') == 'Close match' ? close_match : DEFAULT_ACTIONS[csv_row.fetch('Match?')]
+    action ||= DEFAULT_ACTIONS[csv_row.fetch('Match?')]
     return action if ACTIONS.include?(action)
 
     raise ArgumentError, "Unknown action #{action.inspect} for #{csv_row.fetch('Druid')}"
@@ -121,8 +119,7 @@ class FastKeywordRemediation # rubocop:disable Metrics/ClassLength
 
   def skip_reason_for(druid:)
     work = Work.find_by(druid: "druid:#{druid}")
-    return 'skipped_not_an_h3_work' unless work
-    return 'skipped_deposit_in_progress' unless work.deposit_not_in_progress?
+    return 'skipped_deposit_in_progress' if work && !work.deposit_not_in_progress?
 
     status = Sdr::Repository.status(druid: "druid:#{druid}")
     return 'skipped_open_version' if status.open?

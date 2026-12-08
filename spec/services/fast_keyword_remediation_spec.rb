@@ -6,7 +6,7 @@ RSpec.describe FastKeywordRemediation do
   include WorkMappingFixtures
 
   subject(:results) do
-    described_class.call(csv_path:, report_path:, write:, user_name: 'jdoe', close_match:, offset:, output:)
+    described_class.call(csv_path:, report_path:, write:, user_name: 'jdoe', offset:, output:)
   end
 
   let(:dir) { Dir.mktmpdir }
@@ -14,7 +14,6 @@ RSpec.describe FastKeywordRemediation do
   let(:report_path) { File.join(dir, 'report.csv') }
   let(:output) { StringIO.new }
   let(:write) { false }
-  let(:close_match) { 'skip' }
   let(:match) { 'No match' }
   let(:value) { 'Biology' }
   let(:extra_headers) { [] }
@@ -111,18 +110,18 @@ RSpec.describe FastKeywordRemediation do
     end
   end
 
-  context 'when a close match is left at the default' do
+  context 'when a close match' do
     let(:match) { 'Close match' }
 
-    it 'skips it' do
-      expect(results.map(&:status)).to eq(['skipped_by_action'])
-      expect(Sdr::Repository).not_to have_received(:find)
+    it 'strips it too' do
+      expect(results.map(&:action)).to eq(['strip'])
+      expect(results.map(&:status)).to eq(['fixed'])
     end
   end
 
-  context 'when close matches are relabeled' do
-    let(:match) { 'Close match' }
-    let(:close_match) { 'relabel' }
+  context 'when the Action column says relabel' do
+    let(:extra_headers) { ['Action'] }
+    let(:extra_values) { ['relabel'] }
     let(:write) { true }
 
     it 'keeps the FAST link and uses the preferred label' do
@@ -173,10 +172,13 @@ RSpec.describe FastKeywordRemediation do
   end
 
   context 'when the druid is not an H3 work' do
+    let(:write) { true }
+
     before { work.destroy! }
 
-    it 'skips it' do
-      expect(results.map(&:status)).to eq(['skipped_not_an_h3_work'])
+    it 'fixes it' do
+      expect(results.map(&:status)).to eq(['fixed'])
+      expect(Sdr::Repository).to have_received(:update)
     end
   end
 
