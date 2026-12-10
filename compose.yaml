@@ -35,7 +35,6 @@ services:
       RAILS_LOG_TO_STDOUT: 'true'
       SECRET_KEY_BASE: 769171f88c527d564fb65b4b7ef712d5ae9761a21e26a41cd7c88eb0af89c74f857b9be4089119f71cf806dfc8bf9d9d2f0df91c00b119c96f462b46ebf43b0f
       SETTINGS__ENABLED_FEATURES__CREATE_UR_ADMIN_POLICY: 'true'
-      SETTINGS__SURI__URL: http://suri:3000
       SETTINGS__RABBITMQ__ENABLED: 'false'
       SETTINGS__VERSION_SERVICE__SYNC_WITH_PRESERVATION: 'false'
       SETTINGS__REDIS_URL: redis://redis:6379/
@@ -44,22 +43,7 @@ services:
       SETTINGS__RELEASE__PURL_BASE_URL: https://sul-purl-stage.stanford.edu
     depends_on:
       - db
-      - suri
       - redis
-
-  suri:
-    image: suldlss/suri-rails:latest
-    ports:
-      - 3002:3000
-    depends_on:
-      - db
-    environment:
-      DATABASE_NAME: suri
-      DATABASE_USERNAME: postgres
-      DATABASE_PASSWORD: postgres
-      DATABASE_HOSTNAME: db
-      DATABASE_PORT: 5432
-      RAILS_LOG_TO_STDOUT: 'true'
 
 volumes:
   postgres-data:
