@@ -104,8 +104,8 @@ class DepositWorkJob < ApplicationJob # rubocop:disable Metrics/ClassLength
         Sdr::Repository.update(cocina_object:, user_name:,
                                description: files_changed? ? 'Files changed' : nil)
       end
-    elsif deposit?
-      # If the work is not changed but is being deposited, still need to update the deposit publication date.
+    elsif deposit? && status.open?
+      # Unchanged but depositing an open version: still need to update the deposit publication date.
       Sdr::Repository.update(cocina_object: mapped_cocina_object_with_update_deposit_publication_date, user_name:)
     end
   end
