@@ -21,7 +21,4 @@ workflows:
           context: dlss
           install-chrome: true
           parallelism: 4
-          before-test:
-            - run:
-                name: Prepare for running specs (install JS dependencies and build assets)
-                command: bin/rake spec:prepare
+          build-assets: true
