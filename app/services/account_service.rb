@@ -2,6 +2,8 @@
 
 # Retrieve names from the account API run by UIT
 class AccountService
+  VALID_ID_REGEX = /\A[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\z/
+
   Account = Struct.new(:sunetid, :name, :description)
 
   # Fake the MAIS Person API client. Used for development environments
@@ -33,12 +35,13 @@ class AccountService
 
   # @param id [String] the SUNet ID or email of the account to look up
   def initialize(id:)
-    @id = id&.delete_suffix('@stanford.edu')
+    @id = id&.strip&.delete_suffix('@stanford.edu')
   end
 
   # @return [Account, nil] the account or nil if not found
   def call
-    return if id.blank? || account_attributes.blank?
+    return unless valid_id?
+    return if account_attributes.blank?
 
     # Using the sunetid returned from the Account API since it will perform some normalization
     # e.g., removing accidental delimiter characters
@@ -48,6 +51,10 @@ class AccountService
   private
 
   attr_reader :id
+
+  def valid_id?
+    id.present? && VALID_ID_REGEX.match?(id)
+  end
 
   def account_attributes
     @account_attributes ||= Rails.cache.fetch(id, namespace: 'account', expires_in: 1.month) { person.to_h }
