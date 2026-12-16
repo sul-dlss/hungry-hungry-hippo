@@ -1,6 +1,6 @@
 version: 2.1
 orbs:
-  ruby-rails: sul-dlss/ruby-rails@5.0.0
+  ruby-rails: sul-dlss/ruby-rails@5.2.0
 workflows:
   build:
     jobs:
@@ -21,7 +21,4 @@ workflows:
           context: dlss
           install-chrome: true
           parallelism: 4
-          before-test:
-            - run:
-                name: Prepare for running specs (install JS dependencies and build assets)
-                command: bin/rake spec:prepare
+          build-assets: true
