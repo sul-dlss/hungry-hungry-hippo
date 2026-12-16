@@ -34,5 +34,8 @@
       "doc/**",
       "node_modules/**"
     ]
+  },
+  "devDependencies": {
+    "@herb-tools/linter": "0.11.3"
   }
 }
