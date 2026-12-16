@@ -334,9 +334,9 @@ RSpec.describe 'Manage contributors for a work deposit' do
       find('.nav-link', text: 'Authors / Contributors').click
       expect(page).to have_css('h2', text: 'Authors / Contributors')
 
-      # There is a single contributor form
+      # There is a single contributor form, plus its blank affiliation (prepopulated when the form renders)
       form_instances = all('.form-instance')
-      expect(form_instances.count).to eq(4)
+      expect(form_instances.count).to eq(5)
 
       within(form_instances[0]) do
         expect(page).to have_text('Required author / contributor')

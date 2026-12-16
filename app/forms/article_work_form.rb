@@ -4,17 +4,8 @@
 class ArticleWorkForm < BaseWorkForm
   include FilesRequired
 
-  before_validation do
-    # Removes blank keywords.
-    # This has the effect of not requiring any keywords.
-    self.keywords = keywords.reject(&:empty?)
-  end
-
-  before_validation do
-    # Removes blank contact emails.
-    # This has the effect of not requiring any contact emails.
-    self.contact_emails = contact_emails.reject(&:empty?)
-  end
+  # Removing blank keywords and contact emails has the effect of not requiring any.
+  prunes_blank :keywords, :contact_emails
 
   before_validation do
     # Force doi_option to be 'no' for all ArticleWorkForm instances
@@ -25,9 +16,4 @@ class ArticleWorkForm < BaseWorkForm
   validates :article_version_identification,
             presence: { message: I18n.t('validations.fields.version_identification.required') },
             on: :deposit
-
-  # This is necessary for proper routing based on Work subclasses.
-  def self.model_name
-    ActiveModel::Name.new(self, nil, 'Work')
-  end
 end

@@ -78,6 +78,7 @@ gem 'sdr_view_components'
 gem 'state_machines-activerecord'
 gem 'validate_url'
 gem 'view_component'
+gem 'voids', '~> 4.0' # ActiveModel form objects with nested attributes
 gem 'whenever', require: false
 
 group :development, :test do

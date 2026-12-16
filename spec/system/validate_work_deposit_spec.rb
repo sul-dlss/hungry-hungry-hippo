@@ -70,9 +70,10 @@ RSpec.describe 'Validate a work deposit' do
     expect(page).to have_css('.alert-danger', text: 'Required fields have not been filled out.')
 
     expect(Ahoy::Event.where_event(Ahoy::Event::INVALID_WORK_SUBMITTED,
-                                   errors: ['Work publication_date: invalid',
-                                            'Work contributors: invalid',
-                                            'Work keywords: invalid',
+                                   errors: ['Work publication_date.year: Must be greater than or equal to 1000',
+                                            'Work contributors[0].orcid: A valid ORCID iD in this format ' \
+                                            '"XXXX-XXXX-XXXX-XXXX" is required',
+                                            'Work keywords[0].text: At least one keyword is required',
                                             'Work contributors: At least one author/contributor is required',
                                             'Work content: At least one file is required',
                                             'Work create_date_range_from: Must have both a start and end date',
@@ -114,7 +115,8 @@ RSpec.describe 'Validate a work deposit' do
 
     # Add a blank contributor. It will be ignored.
     click_link_or_button('Add another contributor')
-    expect(page).to have_css('.form-instance', count: 3)
+    # Two contributors, each with a blank affiliation (prepopulated when the form renders)
+    expect(page).to have_css('.form-instance', count: 4)
 
     # Abstract is marked invalid
     find('.nav-link.is-invalid', text: with_required_tab_mark('Abstract and keywords')).click

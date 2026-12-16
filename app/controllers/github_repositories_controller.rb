@@ -61,7 +61,7 @@ class GithubRepositoriesController < ApplicationController
   private
 
   def github_repository_form_params
-    params.expect(github_repository: GithubRepositoryForm.permitted_params)
+    GithubRepositoryForm.params_from(params, required: true)
   end
 
   def perform_deposit(github_repository:, github_repository_work_form:)

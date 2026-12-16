@@ -289,7 +289,7 @@ RSpec.describe WorkForm do
       it 'is invalid' do
         expect(form).not_to be_valid
 
-        expect(form.errors[:create_date_range_from]).to eq(['is invalid'])
+        expect(form.errors[:'create_date_range_from.day']).to eq(['Invalid date'])
       end
     end
   end
@@ -396,7 +396,7 @@ RSpec.describe WorkForm do
 
       it 'is invalid when depositing' do
         expect(form.valid?(:deposit)).to be false
-        expect(form.errors[:keywords].first).to eq('is invalid')
+        expect(form.errors[:'keywords[0].text']).to eq(['At least one keyword is required'])
       end
     end
 
@@ -422,7 +422,7 @@ RSpec.describe WorkForm do
 
       it 'is invalid when depositing' do
         expect(form.valid?(:deposit)).to be false
-        expect(form.errors[:keywords].first).to eq('is invalid')
+        expect(form.errors.attribute_names).to include(:'keywords[0].text', :'keywords[1].text')
       end
     end
   end
@@ -544,7 +544,7 @@ RSpec.describe WorkForm do
 
       it 'is invalid' do
         expect(form.valid?(:deposit)).to be false
-        expect(form.errors[:contact_emails].first).to eq('is invalid')
+        expect(form.errors[:'contact_emails[0].email']).to eq(["Can't be blank"])
       end
     end
 

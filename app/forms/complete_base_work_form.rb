@@ -5,20 +5,9 @@
 class CompleteBaseWorkForm < BaseWorkForm
   validate :contributor_presence, on: :deposit
 
-  before_validation do
-    blank_keywords = keywords.select(&:empty?)
-    next if blank_keywords.empty? || blank_keywords.length == keywords.length
+  prunes_blank :keywords, keep_all_if_all_blank: true
 
-    self.keywords = keywords - blank_keywords
-  end
-
-  before_validation do
-    blank_contact_emails = contact_emails.select(&:empty?)
-    next if blank_contact_emails.empty?
-    next if blank_contact_emails.length == contact_emails.length && works_contact_email.blank?
-
-    self.contact_emails = (contact_emails - blank_contact_emails)
-  end
+  prunes_blank :contact_emails, keep_all_if_all_blank: -> { works_contact_email.blank? }
 
   validates :abstract,
             presence: { message: I18n.t('work_form.fields.abstract.validations.blank') },
