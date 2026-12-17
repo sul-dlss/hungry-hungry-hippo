@@ -3,7 +3,7 @@
     <%= content %>
   <% else %>
     <%= render Elements::Forms::FieldsetComponent.new(label:, tooltip:, aria: fieldset_aria, help_text:, legend_classes:) do %>
-      <%= render Elements::Forms::InvalidFeedbackComponent.new(form:, field_name: error_field_name) %>
+      <%= render SdrViewComponents::Forms::InvalidFeedbackComponent.new(form:, field_name: error_field_name) %>
 
       <% if required_subtypes.present? %>
         <p><%= required_subtype_text %></p>
