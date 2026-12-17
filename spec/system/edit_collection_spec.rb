@@ -111,6 +111,13 @@ RSpec.describe 'Edit a collection' do
     expect(page).to have_checked_field('Depositor selects a date up to')
     expect(page).to have_select('Release duration', selected: '1 year in the future')
     expect(page).to have_checked_field('Yes, a DOI will be assigned to each deposit in this collection.')
+    # each access label selects its own radio
+    choose('Stanford Community -- only members of the Stanford community', exact: false)
+    expect(page).to have_checked_field('collection_access_stanford')
+    choose('Everyone -- anyone in the world', exact: false)
+    expect(page).to have_checked_field('collection_access_world')
+    choose('Depositor selects -- default for all deposits', exact: false)
+    expect(page).to have_checked_field('collection_access_depositor_selects')
     # change the release duration to Immediately
     find_by_id('collection_release_option_immediate').click
     expect(page).to have_select('Release duration', selected: 'Select an option')
