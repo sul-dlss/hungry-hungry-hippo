@@ -10,7 +10,7 @@
     "nodemon": "^3.1.7",
     "postcss": "^8.5.15",
     "postcss-cli": "^11.0.0",
-    "sass": "^1.80.6",
+    "sass": "~1.109.0",
     "standard": "^17.1.2",
     "stylelint": "^18.0.0",
     "stylelint-config-standard-scss": "^18.0.0"
