@@ -66,7 +66,7 @@
       <%= form.text_field :identifier, class: 'form-control w-50',
                                        aria: Elements::Forms::InvalidFeedbackSupport.arias_for(form:, field_name: :identifier),
                                        data: { action: 'change->unsaved-changes#changed input->form-error#changed' } %>
-      <%= render Elements::Forms::SubmitComponent.new(label: t('article_form.buttons.lookup_identifier'), value: 'lookup', classes: 'ms-2 text-nowrap') %>
+      <%= render SdrViewComponents::Forms::SubmitComponent.new(label: t('article_form.buttons.lookup_identifier'), value: 'lookup', classes: 'ms-2 text-nowrap') %>
     </div>
     <%= render Elements::Forms::InvalidFeedbackComponent.new(form:, field_name: :identifier) %>
 
@@ -79,7 +79,7 @@
     <div class="d-flex justify-content-between mb-4">
       <div>
         <%= render Elements::CancelButtonComponent.new(link: collection_path(@collection)) %>
-        <%= render Elements::Forms::SubmitComponent.new(label: 'Edit before deposit', variant: :'outline-primary', classes: 'me-2', data: { action: 'unsaved-changes#allowFormSubmission' }) %>
+        <%= render SdrViewComponents::Forms::SubmitComponent.new(label: 'Edit before deposit', variant: :'outline-primary', classes: 'me-2', data: { action: 'unsaved-changes#allowFormSubmission' }) %>
         <%= render Works::Edit::SubmitComponent.new(work: @work, collection: @collection, data: { action: 'unsaved-changes#allowFormSubmission' }) %>
       </div>
     </div>
