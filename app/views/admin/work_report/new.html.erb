@@ -26,7 +26,7 @@
     to
     <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_modified_end, label: 'Date last_modified end', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
   </div>
-  <%= render Elements::Forms::LabelComponent.new(form:, field_name: :last_deposited_at_start, label_text: 'Date last deposited range', classes: 'mb-2') %>
+  <%= render Elements::Forms::LabelComponent.new(form:, field_name: :last_deposited_start, label_text: 'Date last deposited range', classes: 'mb-2') %>
   <div class="row mb-4">
     <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_start, label: 'Date last deposited start', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
     to

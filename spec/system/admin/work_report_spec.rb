@@ -42,6 +42,9 @@ RSpec.describe 'Generate an item report', :rack_test do
       click_link_or_button('Admin functions')
       click_link_or_button('Generate item report')
 
+      # Range labels point at their start datepicker
+      expect(page).to have_field('Date last deposited range')
+
       # Make selections
       check 'Deposited'
       click_link_or_button('Submit')
