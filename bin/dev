@@ -1,5 +1,22 @@
 #!/usr/bin/env sh
 
+# Overmind refuses to start if .overmind.sock exists. If no overmind process runs from this directory,
+# the socket is left over from an unclean exit, so remove it.
+if [ -e .overmind.sock ] && ! lsof -a -c overmind -d cwd -Fn 2>/dev/null | grep -qx "n$PWD"; then
+  echo "Removing stale .overmind.sock"
+  rm -f .overmind.sock
+fi
+
+# PORT (default 3000) lets several checkouts run at once. Refuse a port that another checkout's server holds.
+PORT="${PORT:-3000}"
+holder=$(lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1)
+if [ -n "$holder" ]; then
+  holder_dir=$(lsof -a -p "$holder" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
+  echo "Port $PORT is in use by a server running from ${holder_dir:-an unknown directory}." >&2
+  echo "Start this checkout on a free port instead, e.g. PORT=3001 bin/dev" >&2
+  exit 1
+fi
+
 # Provide an override-able default ROLES value that allows the developer full access.
 # In a production-like environment, these are provided by the webserver/Shibboleth/LDAP
-ROLES="${ROLES:=dlss:hydrus-app-administrators}" bin/overmind start -f Procfile.dev
+ROLES="${ROLES:=dlss:hydrus-app-administrators}" bin/overmind start -f Procfile.dev --port "$PORT"

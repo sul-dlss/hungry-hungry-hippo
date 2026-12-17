@@ -71,6 +71,8 @@ bin/setup
 
 Then browse to http://localhost:3000 to see the running application.
 
+To run more than one checkout at once, start each on its own port: `PORT=3001 bin/dev`.
+
 #### Lookbook for SDR View Components
 
 When running locally, Lookbook is available at http://localhost:3000/lookbook

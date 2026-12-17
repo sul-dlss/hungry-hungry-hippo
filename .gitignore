@@ -56,3 +56,5 @@ workflow_service.log
 .nvmrc
 .ruby-version
 .vscode/
+# playwright-cli session snapshots and logs
+.playwright-cli/
