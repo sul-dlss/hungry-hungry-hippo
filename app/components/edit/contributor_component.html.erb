@@ -38,7 +38,7 @@
     <% end %>
 
     <%# Contributor person name/orcid fields %>
-    <%= render Elements::Forms::FieldsetComponent.new(label: 'Person', hidden_label: true, data: { contributors_target: 'personSection' }) do %>
+    <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Person', hidden_label: true, data: { contributors_target: 'personSection' }) do %>
       <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :person_role, label_classes: 'fw-bold', tooltip: helpers.t('form.fields.contributors.role.tooltip_html'),
                                                            options: PERSON_ROLES, label: role_label, container_classes: 'mb-5', mark_required: true,
                                                            caption: helpers.t('form.fields.contributors.role.definitions_link_label_html')) %>
@@ -114,7 +114,7 @@
     <% end %>
 
     <%# Contributor organization name field %>
-    <%= render Elements::Forms::FieldsetComponent.new(label: 'Organization', hidden_label: true, data: { contributors_target: 'organizationSection' }) do %>
+    <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Organization', hidden_label: true, data: { contributors_target: 'organizationSection' }) do %>
       <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :organization_role, label_classes: 'fw-bold', tooltip: helpers.t('form.fields.contributors.role.tooltip_html'),
                                                            options: ORGANIZATION_ROLES, label: role_label, container_classes: 'mb-5', mark_required: true,
                                                            input_data: { contributors_target: 'organizationRoleSelect', action: 'change->contributors#showDegreeGrantingSection' }) %>
