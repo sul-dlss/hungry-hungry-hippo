@@ -65,7 +65,7 @@ Closes #<issue>
 - assumption made without asking;
 - known problem left unfixed, and why.
 
-Sort each item onto exactly one list. Product owners and designers get the *what*: anything that changes what a user sees, does, or reads. Developers get the *how*: everything else. An item that touches both goes on the first list, with its technical reason inside it. Write the first list in users' terms (the labels in `config/locales/en.yml` and the UI), naming screens and actions rather than code.
+Sort each item onto exactly one list. Product owners and designers get the *what*: anything that changes what a user sees, does, or reads. Developers get the *how*: everything else. An item that touches both goes on the first list, with its technical reason inside it. Write the first list in users' terms (GLOSSARY.md), naming screens and actions rather than code.
 
 Done when each appears, with its alternative, on exactly one list.
 
@@ -84,7 +84,7 @@ EOF
 
 ## Addressing a review
 
-1. **Read** every review and comment from the reviewer: `gh api repos/{owner}/{repo}/pulls/<N>/reviews` and `.../pulls/<N>/comments --paginate`, then the code each comment is on. Check terminology against the labels in `config/locales/en.yml`.
+1. **Read** every review and comment from the reviewer: `gh api repos/{owner}/{repo}/pulls/<N>/reviews` and `.../pulls/<N>/comments --paginate`, then the code each comment is on. Check terminology against `GLOSSARY.md`.
 2. **Pull** (`git pull --rebase`) before changing anything: others, including bots, may have pushed to the branch. Note anything they changed that bears on the PR's decisions.
 3. **Change** what each comment asks. When a request conflicts with an earlier decision, ask the user. Run the linters, and the specs unless the user has said otherwise.
 4. **Commit and push**, naming the review in the commit message.
