@@ -21,4 +21,12 @@ RSpec.describe IconHelper do
       expect(helper.method(:edit_icon).owner).to eq(SdrViewComponents::Helpers::IconHelper)
     end
   end
+
+  describe '#orcid_icon' do
+    it 'renders the classes as a class attribute' do
+      icon = Capybara.string(helper.orcid_icon(classes: 'me-2'))
+      expect(icon).to have_css('img.me-2[alt="ORCiD icon"]')
+      expect(icon).to have_no_css('img[classes]')
+    end
+  end
 end
