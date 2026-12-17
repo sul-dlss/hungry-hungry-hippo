@@ -1,4 +1,4 @@
-<%= render Elements::Forms::FieldsetComponent.new(label: t('collection_form.fields.license.label'), classes: 'pane-section', data: { controller: 'radio' }, mark_required: true) do %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: t('collection_form.fields.license.label'), classes: 'pane-section', data: { controller: 'radio' }, mark_required: true) do %>
   <div class="form-check d-flex pt-2 row">
     <div class="col-md-4">
       <%= form.radio_button :license_option, 'required', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
