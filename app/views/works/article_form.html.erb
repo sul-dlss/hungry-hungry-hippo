@@ -20,7 +20,7 @@
     <% form_with(model: @work_form, html: { id: @tab_form_presenter.form_id }, builder: SdrViewComponents::TabForm::TabbedFormBuilder) do |form| %>
       <%# This pane contains its own form for files. %>
       <% component.with_pane(Works::Edit::PaneComponent.new(tab_name: :files, label: t('work_form.panes.files.label'), form:, discard_draft_form_id: @tab_form_presenter.discard_draft_form_id, work_presenter: @work_presenter, previous_tab_btn: false, mark_required: true)) do %>
-        <%= render Elements::Forms::InvalidFeedbackComponent.new(form:, field_name: :content) %>
+        <%= render SdrViewComponents::Forms::InvalidFeedbackComponent.new(form:, field_name: :content) %>
 
         <%= render 'contents/edit', content: @content, form_id: @work_form.form_id %>
 
