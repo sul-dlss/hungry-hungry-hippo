@@ -65,6 +65,7 @@ RSpec.describe 'Contact us' do
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include('reCAPTCHA challenge failed.')
+        expect(response.body).to include('aria-label="danger alert icon"')
       end
     end
   end
