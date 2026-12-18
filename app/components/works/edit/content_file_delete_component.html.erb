@@ -1,6 +1,2 @@
-<%= render SdrViewComponents::Elements::ButtonLinkComponent.new(link: content_file_path(content_file),
-                                                                variant: :'outline-primary', bordered: false,
-                                                                data:,
-                                                                classes: 'py-0', title: label) do %>
-  <%= helpers.delete_icon %><span class="visually-hidden"><%= label %></span>
-<% end %>
+<%= render SdrViewComponents::Elements::IconButtonLinkComponent.new(icon: :delete, label:, link: content_file_path(content_file),
+                                                                    classes: 'py-0', data:, title: label) %>
