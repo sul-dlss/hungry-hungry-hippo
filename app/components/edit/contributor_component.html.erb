@@ -23,8 +23,9 @@
   </p>
 <% else %>
   <%= tag.div data: contributors_data, class: 'mt-3' do %>
-    <%= render Elements::Forms::ToggleComponent.new(form:, field_name: :role_type, label_classes: 'fw-bold',
-                                                    label: 'Author / Contributor type', container_classes: 'mb-5', mark_required: true) do |component| %>
+    <%= render SdrViewComponents::Forms::ToggleComponent.new(form:, field_name: :role_type, label_classes: 'fw-bold',
+                                                             label_text: 'Author / Contributor type', container_classes: 'mb-5',
+                                                             label_mark_required: true, mark_required: true) do |component| %>
       <% component.with_left_toggle_option(form:,
                                            field_name: :role_type,
                                            label: 'Individual',
@@ -43,8 +44,9 @@
                                                            options: PERSON_ROLES, label: role_label, container_classes: 'mb-5', mark_required: true,
                                                            caption: helpers.t('form.fields.contributors.role.definitions_link_label_html')) %>
 
-      <%= render Elements::Forms::ToggleComponent.new(form:, field_name: :with_orcid, label_classes: 'fw-bold', tooltip: helpers.t('form.fields.contributors.with_orcid.tooltip_html'),
-                                                      label: helpers.t('form.fields.contributors.with_orcid.label'), container_classes: 'orcid-section mb-4', mark_required: true) do |component| %>
+      <%= render SdrViewComponents::Forms::ToggleComponent.new(form:, field_name: :with_orcid, label_classes: 'fw-bold', label_tooltip: helpers.t('form.fields.contributors.with_orcid.tooltip_html'),
+                                                               label_text: helpers.t('form.fields.contributors.with_orcid.label'), container_classes: 'orcid-section mb-4',
+                                                               label_mark_required: true, mark_required: true) do |component| %>
         <% component.with_left_toggle_option(form:,
                                              field_name: :with_orcid,
                                              label: 'Lookup using ORCID iD',
@@ -121,8 +123,9 @@
 
       <%# Degree granting institution fields %>
       <div data-contributors-target="degreeGrantingSection">
-        <%= render Elements::Forms::ToggleComponent.new(form:, field_name: :stanford_degree_granting_institution, label_classes: 'fw-bold', mark_required: true,
-                                                        label: 'Is Stanford the institution?', container_classes: 'stanford-degree-granting-institution-section mb-5') do |component| %>
+        <%= render SdrViewComponents::Forms::ToggleComponent.new(form:, field_name: :stanford_degree_granting_institution, label_classes: 'fw-bold',
+                                                                 label_mark_required: true, mark_required: true,
+                                                                 label_text: 'Is Stanford the institution?', container_classes: 'stanford-degree-granting-institution-section mb-5') do |component| %>
           <% component.with_left_toggle_option(form:,
                                                field_name: :stanford_degree_granting_institution,
                                                label: 'Yes',
