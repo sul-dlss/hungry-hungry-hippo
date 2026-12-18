@@ -43,10 +43,10 @@
     <%= form.hidden_field :form_id %>
     <%= form.hidden_field :last_doi_lookup %>
 
-    <%= render Works::Edit::VersionIdentificationComponent.new(form:, data: { action: 'input->form-error#changed' }) %>
+    <%= render Works::Edit::VersionIdentificationComponent.new(form:, container_data: { action: 'input->form-error#changed' }) %>
 
     <%= render Works::Edit::LicenseComponent.new(form:, license_presenter: @license_presenter, license_help_url: Settings.article_license_url,
-                                                 show_terms_of_use: false, show_help_text: false, data: { action: 'input->form-error#changed' }) %>
+                                                 show_terms_of_use: false, show_help_text: false, container_data: { action: 'input->form-error#changed' }) %>
 
     <div class="mt-3">
       <%= render Articles::Edit::TermsOfDepositComponent.new(form:) %>
