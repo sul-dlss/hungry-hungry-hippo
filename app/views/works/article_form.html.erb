@@ -86,7 +86,7 @@
               By calling sdr-tab-error#changed on the input event, the DOM is updated sooner than the change event,
               allowing the form to be submitted without blocking.
             %>
-            <%= render Elements::Forms::TextareaFieldComponent.new(form:, field_name: :whats_changing, label: t('work_form.fields.whats_changing.label'), tooltip: t('work_form.fields.whats_changing.tooltip_html'), maxlength: 100, data: { action: 'input->sdr-tab-error#changed' }) %>
+            <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :whats_changing, label_text: t('work_form.fields.whats_changing.label'), label_tooltip: t('work_form.fields.whats_changing.tooltip_html'), input_maxlength: 100, input_data: { action: 'input->sdr-tab-error#changed' }) %>
           </div>
         <% else %>
           <%# This is a dummy value that is needed for validation, but won't be used for the version description. %>
