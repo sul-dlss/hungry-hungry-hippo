@@ -1,5 +1,5 @@
-<div class="mb-3 my-3">
-  <div class="card card-body">
+<%= render SdrViewComponents::Elements::CardComponent.new(classes: 'my-3') do |component| %>
+  <% component.with_body do %>
     <p>
       Click the link where your files are located, and you will be taken to Globus to transfer your files from that location.
       <%= link_to 'Instructions to set up Globus', Settings.globus.instructions_url, target: '_blank' %> (may require software installation).
@@ -26,5 +26,5 @@
                                                                         variant: :'outline-primary') %>
       </div>
     </div>
-  </div>
-</div>
+  <% end %>
+<% end %>
