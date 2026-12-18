@@ -29,7 +29,7 @@
       <%= render Edit::SectionHeaderComponent.new(title: t('collection_form.fields.article_workflow.label')) %>
       <p><%= t('collection_form.fields.article_workflow.help_text_html') %></p>
 
-      <%= render Elements::Forms::FieldsetComponent.new(label: 'Enable Article Workflow', mark_required: true) do %>
+      <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Enable Article Workflow', mark_required: true) do %>
         <div class="row ms-0">
           <div class="form-check col-md-2">
             <%= form.radio_button :article_deposit_enabled, true, class: 'form-check-input', data: { workflow_target: 'articleEnabledOption', action: 'change->workflow#toggleWorkflows' } %>
@@ -52,7 +52,7 @@
       <%= render Edit::SectionHeaderComponent.new(title: t('collection_form.fields.github_workflow.label')) %>
       <p><%= t('collection_form.fields.github_workflow.help_text_html') %></p>
 
-      <%= render Elements::Forms::FieldsetComponent.new(label: 'Enable GitHub Integration Workflow', mark_required: true) do %>
+      <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Enable GitHub Integration Workflow', mark_required: true) do %>
         <div class="row ms-0">
           <div class="form-check col-md-2">
             <%= form.radio_button :github_deposit_enabled, true, class: 'form-check-input', data: { workflow_target: 'githubEnabledOption', action: 'change->workflow#toggleWorkflows' } %>
