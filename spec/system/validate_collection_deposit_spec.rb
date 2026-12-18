@@ -88,6 +88,45 @@ RSpec.describe 'Validate a collection deposit' do
     end
   end
 
+  context 'when the custom use statement is blank' do
+    before do
+      sign_in(create(:user), groups: ['dlss:hydrus-app-collection-creators'])
+    end
+
+    it 'shows the error for the custom use statement' do
+      visit new_collection_path
+
+      expect(page).to have_css('h1', text: 'Untitled collection')
+
+      find('.nav-link', text: with_required_tab_mark('Details')).click
+      fill_in('collection_title', with: collection_title_fixture)
+      fill_in('Description', with: collection_description_fixture)
+      fill_in('Enter contact email', with: contact_emails_fixture.first['email'])
+
+      find('.nav-link', text: with_required_tab_mark('License')).click
+      select('CC BY 4.0 Attribution International', from: 'Required license')
+
+      # Choosing a custom use statement but leaving it blank
+      find('.nav-link', text: with_required_tab_mark('Terms of use')).click
+      find('label', text: 'Yes, include the following custom use statement').click
+      expect(page).to have_field('Custom use statement', disabled: false)
+
+      find('.nav-link', text: with_required_tab_mark('Save your collection')).click
+      click_link_or_button('Save', class: 'btn-primary')
+
+      expect(page).to have_css('.alert-danger', text: 'Required fields have not been filled out.')
+      expect(page).to have_css('.nav-link.active', text: with_required_tab_mark('Terms of use'))
+      expect(page).to have_css(
+        'textarea.is-invalid#collection_provided_custom_rights_statement[aria-invalid="true"]' \
+        '[aria-describedby~="collection_provided_custom_rights_statement_error"]'
+      )
+      expect(page).to have_css('#collection_provided_custom_rights_statement_error.invalid-feedback.is-invalid',
+                               text: 'A custom use statement is required')
+      expect(page).to have_field('Instructions for depositors', disabled: true)
+      expect(DepositCollectionJob).not_to have_received(:perform_later)
+    end
+  end
+
   context 'when nested field has validation errors' do
     let(:druid) { collection_druid_fixture }
     let(:manager) { create(:user, name: 'Al Borland', email_address: 'alborland@stanford.edu') }
