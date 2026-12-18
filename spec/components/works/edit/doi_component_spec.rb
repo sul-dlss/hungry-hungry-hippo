@@ -49,6 +49,20 @@ RSpec.describe Works::Edit::DoiComponent, type: :component do
       expect(page).to have_text('Do you want a DOI assigned to this work?')
       expect(page).to have_field('doi_option', type: 'radio', with: 'yes')
       expect(page).to have_field('doi_option', type: 'radio', with: 'no')
+      expect(page).to have_css('.form-check input#doi_option_yes + label[for="doi_option_yes"]')
+    end
+  end
+
+  context 'when the DOI option is invalid' do
+    let(:work_form) { WorkForm.new(doi_option: 'maybe').tap(&:validate) }
+    let(:collection) { instance_double(Collection, yes_doi_option?: false, no_doi_option?: false) }
+
+    it 'renders the error once for the group' do
+      render_inline(described_class.new(form:, collection:))
+
+      expect(page).to have_css('.invalid-feedback#doi_option_error', count: 1)
+      expect(page).to have_css('input[type="radio"][aria-invalid="true"][aria-describedby="doi_option_error"]',
+                               count: 2)
     end
   end
 end
