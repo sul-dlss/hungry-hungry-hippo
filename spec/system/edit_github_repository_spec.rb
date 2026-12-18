@@ -80,6 +80,9 @@ RSpec.describe 'Edit a Github repository' do
       find('.nav-link', text: with_required_tab_mark('Deposit')).click
       expect(page).to have_field('work[whats_changing]', with: 'Metadata update', type: 'hidden')
       expect(page).to have_checked_field('work[github_deposit_enabled]', with: true)
+      # Radio before its label, Yes/No side by side.
+      expect(page).to have_css('.form-check.form-check-inline > input[type="radio"] + label', text: 'Yes')
+      expect(page).to have_css('.form-check.form-check-inline > input[type="radio"] + label', text: 'No')
       choose('No')
 
       click_link_or_button('Save')

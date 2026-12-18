@@ -75,22 +75,15 @@
 
         <%# For subsequent deposits, user can choose whether GitHub deposit is enabled. For initial, it will be enabled by default. %>
         <% if !@work_presenter.github_deposit_never_enabled? %>
-          <%= render SdrViewComponents::Forms::FieldsetComponent.new(
+          <%= render SdrViewComponents::Forms::RadioButtonGroupComponent.new(
+                form:, field_name: :github_deposit_enabled,
                 label: I18n.t('github_repository_work_form.fields.github_deposit_enabled.label'),
                 help_text: I18n.t('github_repository_work_form.fields.github_deposit_enabled.help_html'),
                 tooltip: I18n.t('github_repository_work_form.fields.github_deposit_enabled.tooltip_html'),
                 mark_required: true
-              ) do %>
-            <div class="row ms-0">
-            <div class="form-check col-md-2">
-              <%= form.radio_button :github_deposit_enabled, true, class: 'form-check-input' %>
-              <%= form.label :github_deposit_enabled_true, 'Yes', class: 'form-check-label' %>
-            </div>
-            <div class="form-check col-md-2">
-              <%= form.radio_button :github_deposit_enabled, false, class: 'form-check-input' %>
-              <%= form.label :github_deposit_enabled_false, 'No', class: 'form-check-label' %>
-            </div>
-            </div>
+              ) do |group| %>
+            <% group.with_radio_button(input_value: true, label_text: 'Yes', container_classes: 'form-check-inline', radio_first: true) %>
+            <% group.with_radio_button(input_value: false, label_text: 'No', container_classes: 'form-check-inline', radio_first: true) %>
           <% end %>
         <% end %>
         <%= render Works::Edit::TermsOfDepositComponent.new(form:) %>
