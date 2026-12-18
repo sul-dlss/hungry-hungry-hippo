@@ -11,7 +11,7 @@
   <%= form.hidden_field :orcid %>
   <%= form.hidden_field :collection_required %>
 
-  <div class="h5 mb-0">Required author / contributor</div>
+  <%= render SdrViewComponents::Elements::HeadingComponent.new(level: :h4, variant: :h5, classes: 'mb-0', text: 'Required author / contributor') %>
   <p class="mb-4">You cannot edit this entry, but you can reorder it. Add more entries by clicking the button below.</p>
 
   <p class="mb-1">

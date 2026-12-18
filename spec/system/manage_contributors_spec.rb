@@ -292,7 +292,7 @@ RSpec.describe 'Manage contributors for a work deposit' do
       expect(form_instances.count).to eq(3)
 
       within(form_instances[0]) do
-        expect(page).to have_text('Required author / contributor')
+        expect(page).to have_css('h4.h5', text: 'Required author / contributor')
         expect(page).to have_no_button('Clear')
         expect(page).to have_text("#{required_person.first_name} #{required_person.last_name} (Author) will be " \
                                   'included in the list of authors and contributors for this work.')
