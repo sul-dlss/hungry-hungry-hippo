@@ -16,21 +16,21 @@
 <%= form_with model: @work_report_form, url: admin_work_report_path, class: 'mb-5' do |form| %>
   <%= render Elements::Forms::LabelComponent.new(form:, field_name: :date_created_start, label_text: 'Date created range', classes: 'mb-2') %>
   <div class="row mb-4">
-      <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_created_start, label: 'Date created start', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+      <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_created_start, label_text: 'Date created start', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
       to
-      <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_created_end, label: 'Date created end', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+      <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_created_end, label_text: 'Date created end', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
   </div>
   <%= render Elements::Forms::LabelComponent.new(form:, field_name: :date_modified_start, label_text: 'Date modified range', classes: 'mb-2') %>
   <div class="row mb-4">
-    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_modified_start, label: 'Date last modified start', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_modified_start, label_text: 'Date last modified start', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
     to
-    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_modified_end, label: 'Date last_modified end', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :date_modified_end, label_text: 'Date last_modified end', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
   </div>
   <%= render Elements::Forms::LabelComponent.new(form:, field_name: :last_deposited_at_start, label_text: 'Date last deposited range', classes: 'mb-2') %>
   <div class="row mb-4">
-    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_start, label: 'Date last deposited start', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_start, label_text: 'Date last deposited start', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
     to
-    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_end, label: 'Date last deposited end', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
+    <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_end, label_text: 'Date last deposited end', label_hidden: true, container_classes: 'col-md-5 ms-2') %>
   </div>
   <% collection_ids_help = capture do %>
     <ul>
