@@ -28,7 +28,7 @@ module Elements
       private
 
       def id
-        InvalidFeedbackSupport.id_for(field_name:, form:)
+        SdrViewComponents::Forms::InvalidFeedbackSupport.id_for(field_name:, form:)
       end
 
       def errors
