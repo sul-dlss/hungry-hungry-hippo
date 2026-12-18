@@ -10,11 +10,11 @@
                                                                   input_style: 'max-width: 85px;') %>
     </div>
     <div class="col-5">
-      <%= render Elements::Forms::SelectMonthFieldComponent.new(form:, field_name: :month, label: helpers.t('work_form.fields.date.month.label'),
+      <%= render Elements::Forms::SelectMonthFieldComponent.new(form:, field_name: :month, label_text: helpers.t('work_form.fields.date.month.label'),
                                                                 input_data: { form_date_target: 'month', action: 'form-date#update' }) %>
     </div>
     <div class="col-3">
-      <%= render Elements::Forms::SelectDayFieldComponent.new(form:, field_name: :day, label: helpers.t('work_form.fields.date.day.label'),
+      <%= render Elements::Forms::SelectDayFieldComponent.new(form:, field_name: :day, label_text: helpers.t('work_form.fields.date.day.label'),
                                                               input_data: { form_date_target: 'day', action: 'form-date#update' }) %>
     </div>
     <% if with_reset? %>
