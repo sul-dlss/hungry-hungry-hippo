@@ -3,8 +3,9 @@
     <%= render SdrViewComponents::Elements::HeadingComponent.new(level: :h3, text: t('collection_form.fields.review_workflow.label'), classes: 'mb-3 mt-0') %>
     <p><%= t('collection_form.fields.review_workflow.help_text_html') %></p>
 
-    <%= render Elements::Forms::ToggleComponent.new(form:, field_name: :review_enabled, label_classes: 'fw-bold',
-                                                    label: 'Enable Review Workflow', container_classes: 'mb-4', mark_required: true) do |component| %>
+    <%= render SdrViewComponents::Forms::ToggleComponent.new(form:, field_name: :review_enabled, label_classes: 'fw-bold',
+                                                             label_text: 'Enable Review Workflow', container_classes: 'mb-4',
+                                                             label_mark_required: true, mark_required: true) do |component| %>
       <% component.with_left_toggle_option(form:,
                                            field_name: :review_enabled,
                                            label: 'Yes',
