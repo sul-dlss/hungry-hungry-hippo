@@ -22,6 +22,13 @@ RSpec.describe Works::Show::ReviewComponent, type: :component do
       end
 
       expect(page).to have_css('.alert')
+      expect(page).to have_css('div.h3', text: 'Review all details below then approve this deposit')
+      expect(page).to have_css('fieldset[data-controller="radio"] legend label.visually-hidden',
+                               text: 'Review decision')
+      expect(page).to have_css('fieldset .form-check input[type="radio"][value="approve"] + label', text: 'Approve')
+      expect(page).to have_css('fieldset .form-check:has(input[value="reject"]) textarea[name="review[reject_reason]"]')
+      expect(page).to have_css('input[data-radio-target="radio"][data-action="radio#toggle"]', count: 2)
+      expect(page).to have_no_css('form[data-controller]')
     end
   end
 
