@@ -68,7 +68,9 @@
               <span class="input-group-text">
                 <%= Settings.orcid.url %>
               </span>
-              <%= form.text_field :orcid, class: 'form-control', data: { contributors_target: 'orcidInput', action: 'input->contributors#resolveOrcid' }, aria: orcid_aria %>
+              <%= render SdrViewComponents::Forms::BasicTextFieldComponent.new(form:, field_name: :orcid,
+                                                                               data: { contributors_target: 'orcidInput', action: 'input->contributors#resolveOrcid' },
+                                                                               aria: orcid_aria) %>
             </div>
           </div>
           <div class="col-lg-3">
