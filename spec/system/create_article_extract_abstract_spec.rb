@@ -149,4 +149,28 @@ RSpec.describe 'Create an article deposit using abstract extract' do
       expect(Ahoy::Event.where_event(Ahoy::Event::EXTRACTED_ABSTRACT_CLEARED, doi:).count).to eq(1)
     end
   end
+
+  context 'when the form is re-rendered after extracting' do
+    it 'keeps the extracted abstract', :dropzone do
+      visit dashboard_path
+
+      click_link_or_button('Deposit article by DOI, PMCID')
+
+      fill_in 'article_identifier', with: doi
+      click_link_or_button('Get publication info from DOI/PMCID')
+
+      find('.dropzone').drop('spec/fixtures/files/Strategies_for_Digital_Library_Migration.pdf')
+      expect(page).to have_css('table#content-table td', text: 'Strategies_for_Digital_Library_Migration.pdf')
+
+      click_link_or_button('Get abstract from PDF using AI')
+      expect(page).to have_css('textarea', text: abstract)
+
+      # Fails validation since no version is selected.
+      click_link_or_button('Deposit')
+
+      expect(page).to have_css('.invalid-feedback')
+      expect(page).to have_css('textarea', text: abstract)
+      expect(page).to have_link('Clear abstract')
+    end
+  end
 end
