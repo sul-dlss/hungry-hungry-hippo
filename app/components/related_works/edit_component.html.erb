@@ -1,14 +1,9 @@
-<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: helpers.t('work_form.fields.related_works.use_citation.label'), data: { controller: 'radio' }) do %>
-
-  <div class="form-check">
-    <%= form.radio_button :use_citation, 'false', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
-    <%= form.label :use_citation_false, helpers.t('work_form.fields.related_works.identifier.label.html'), class: 'form-check-label' %>
-    <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :identifier, label_text: helpers.t('work_form.fields.related_works.identifier.label.html'), label_hidden: true, container_data: { related_work_target: 'identifier' }, container_classes: 'mb-4') %>
-  </div>
-  <div class="form-check">
-    <%= form.radio_button :use_citation, 'true', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
-    <%= form.label :use_citation_true, helpers.t('work_form.fields.related_works.citation.label'), class: 'form-check-label' %>
-    <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :citation, label_text: helpers.t('work_form.fields.related_works.citation.label'), label_hidden: true, input_data: { related_work_target: 'citation' }, container_classes: 'mb-4', input_rows: 2) %>
-  </div>
+<%= render SdrViewComponents::Forms::RadioButtonGroupComponent.new(form:, field_name: :use_citation, label: helpers.t('work_form.fields.related_works.use_citation.label'), data: { controller: 'radio' }) do |group| %>
+  <% group.with_radio_button(input_value: 'false', label_text: helpers.t('work_form.fields.related_works.identifier.label.html'), input_data: { radio_target: 'radio', action: 'radio#toggle' }) do %>
+  <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :identifier, label_text: helpers.t('work_form.fields.related_works.identifier.label.html'), label_hidden: true, container_data: { related_work_target: 'identifier' }, container_classes: 'mb-4') %>
+  <% end %>
+  <% group.with_radio_button(input_value: 'true', label_text: helpers.t('work_form.fields.related_works.citation.label'), input_data: { radio_target: 'radio', action: 'radio#toggle' }) do %>
+  <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :citation, label_text: helpers.t('work_form.fields.related_works.citation.label'), label_hidden: true, input_data: { related_work_target: 'citation' }, container_classes: 'mb-4', input_rows: 2) %>
+  <% end %>
 <% end %>
 <%= render SdrViewComponents::Forms::SelectFieldComponent.new(form:, field_name: :relationship, options:, label_text: helpers.t('work_form.fields.related_works.relationship.label.html'), prompt:, container_classes: 'mb-4', label_classes: 'fw-bold') %>
