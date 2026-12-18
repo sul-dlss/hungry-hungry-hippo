@@ -17,6 +17,7 @@ RSpec.describe 'Contact SDR staff' do
     within('.modal#contact-form-modal') do
       expect(page).to have_css('h1', text: 'Contact SDR staff')
       fill_in('What is your name?', with: 'Jane Stanford')
+      expect(page).to have_field('What is your email address?', type: 'email')
       fill_in('What is your email address?', with: 'jane@stanford.edu')
       fill_in('What is your Stanford affiliation?', with: 'Founder')
       expect(page).to have_no_text('Faculty, Student, and Staff Publications ')

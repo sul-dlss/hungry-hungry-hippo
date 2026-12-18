@@ -5,8 +5,8 @@
   <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :name,
                                                               label_text: 'What is your name?', container_classes: 'mb-3') %>
 
-  <%= render Elements::Forms::EmailFieldComponent.new(form:, field_name: :email_address,
-                                                      label: 'What is your email address? *', container_classes: 'mb-3', required: true) %>
+  <%= render SdrViewComponents::Forms::EmailFieldComponent.new(form:, field_name: :email_address,
+                                                               label_text: 'What is your email address? *', container_classes: 'mb-3', input_required: true) %>
 
   <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :affiliation,
                                                               label_text: 'What is your Stanford affiliation? (e.g., student, staff, faculty, etc.) *',
