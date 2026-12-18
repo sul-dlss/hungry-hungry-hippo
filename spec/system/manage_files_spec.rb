@@ -162,7 +162,7 @@ RSpec.describe 'Manage files for a work', :dropzone do
 
       # Delete all of the files
       accept_confirm do
-        click_link_or_button('Delete all files')
+        click_button('Delete all files')
       end
       expect(page).to have_text(no_files_message)
     end
