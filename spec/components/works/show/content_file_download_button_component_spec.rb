@@ -13,7 +13,8 @@ RSpec.describe Works::Show::ContentFileDownloadButtonComponent, type: :component
       render_inline(described_class.new(content_file:))
 
       expect(page).to have_link('Download file', href: "/content_files/#{content_file.id}/download")
-      expect(page).to have_css('a[data-turbo="false"]')
+      expect(page).to have_css('a.icon-button.btn.btn-outline-primary[data-turbo="false"]')
+      expect(page).to have_css('i.bi.bi-download[aria-hidden="true"]')
     end
   end
 

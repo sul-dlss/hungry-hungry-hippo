@@ -8,10 +8,10 @@ RSpec.describe Elements::DeleteButtonLinkComponent, type: :component do
   it 'renders the button label' do
     render_inline(described_class.new(link:))
 
-    expect(page).to have_css('a.btn.btn-outline-primary')
+    expect(page).to have_css('a.icon-button.btn.btn-outline-primary')
     expect(page).to have_link('Clear', href: link)
     expect(page).to have_css('span.visually-hidden', text: 'Clear')
-    expect(page).to have_css('i.bi.bi-trash')
+    expect(page).to have_css('i.bi.bi-trash[aria-hidden="true"]')
   end
 
   context 'with data' do

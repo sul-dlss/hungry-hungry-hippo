@@ -2,7 +2,7 @@
 
 module Edit
   # Component for a pencil icon button to edit a draft
-  class EditIconButtonComponent < Elements::IconButtonLinkComponent
+  class EditIconButtonComponent < SdrViewComponents::Elements::IconButtonLinkComponent
     def initialize(presenter:, tab: nil, **args)
       @presenter = presenter
       @tab = tab

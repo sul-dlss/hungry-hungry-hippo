@@ -15,9 +15,9 @@ module Works
       attr_reader :content_file, :data, :opts
 
       def call
-        render Elements::IconButtonLinkComponent.new(icon: :download, label: 'Download file',
-                                                     link: download_content_file_path(content_file),
-                                                     data:, **opts)
+        render SdrViewComponents::Elements::IconButtonLinkComponent.new(
+          icon: :download, label: 'Download file', link: download_content_file_path(content_file), data:, **opts
+        )
       end
     end
   end
