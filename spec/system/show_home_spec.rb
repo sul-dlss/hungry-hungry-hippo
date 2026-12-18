@@ -23,6 +23,9 @@ RSpec.describe 'Show home' do
     credit = page.find('.hero .position-absolute.bottom-0.start-0').text
     expect(HeroImagePresenter::IMAGES.map(&:last)).to include(credit)
 
+    # SearchWorks search submit; a name attribute would add a param to the SearchWorks query
+    expect(page).to have_css('.search-bar button[type="submit"].btn-primary:not([name])', text: 'Search')
+
     # Dropdown menu
     expect(page).to have_link('Dashboard', href: dashboard_path, visible: :hidden)
     expect(page).to have_link('Logout', href: logout_path, visible: :hidden)
