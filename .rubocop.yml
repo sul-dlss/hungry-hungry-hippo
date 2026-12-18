@@ -487,8 +487,6 @@ Capybara/SpecificFinders: # new in 2.13
   Enabled: true
 Capybara/RSpec/SpecificMatcher: # new in 2.12
   Enabled: true
-  Exclude:
-    - spec/components/elements/forms/submit_component_spec.rb # we want to explicitly test for an HTML input with type="submit"
 Capybara/RSpec/HaveSelector: # new in 2.19
   Enabled: true
 RSpecRails/AvoidSetupHook: # new in 2.4

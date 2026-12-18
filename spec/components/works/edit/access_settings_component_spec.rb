@@ -35,6 +35,7 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
     it 'states the access and renders a hidden field' do
       render_inline(described_class.new(form:, collection:))
 
+      expect(page).to have_css('h3', text: with_required_field_mark('Download access'))
       expect(page).to have_text('The files in your deposit will be downloadable by the Stanford Community.')
       expect(page).to have_field('access', type: 'hidden', with: 'stanford')
     end
@@ -46,6 +47,9 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
 
       expect(page).to have_text('Your files will be available shortly after the deposit is completed.')
       expect(page).to have_field('release_option', type: 'hidden', with: 'immediate')
+      expect(page).to have_no_css('fieldset')
+      expect(page).to have_css('h3', text: with_required_field_mark('Release date'))
+      expect(page).to have_no_css('label', text: 'Release date')
     end
   end
 
@@ -94,6 +98,23 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
       expect(page).to have_field('release_date', type: :date)
       expect(page).to have_text("Date must be before #{work_max_release_date.strftime('%m/%d/%Y')}")
       expect(page).to have_field('max_release_date', type: 'hidden', with: work_max_release_date.iso8601)
+      expect(page).to have_css('fieldset legend', text: 'Release date')
+      expect(page).to have_css('fieldset input[type="radio"][name="release_option"]', count: 2)
+      expect(page).to have_css('.form-check:has(input[value="delay"]) input[type="date"][name="release_date"]')
+    end
+  end
+
+  context 'when the release option is invalid' do
+    let(:immediate_release) { false }
+
+    before { work_form.errors.add(:release_option, 'is not included in the list') }
+
+    it 'renders one error for the radio buttons' do
+      render_inline(described_class.new(form:, collection:))
+
+      expect(page).to have_css('input[type="radio"][aria-invalid="true"][aria-describedby="release_option_error"]',
+                               count: 2)
+      expect(page).to have_css('.invalid-feedback#release_option_error', text: 'is not included in the list', count: 1)
     end
   end
 
@@ -101,6 +122,7 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
     it 'shows the individual file visibility option' do
       render_inline(described_class.new(form:, collection:))
 
+      expect(page).to have_css('h3', exact_text: 'Individual file visibility')
       expect(page).to have_text('You can prevent individual files from being displayed on the public webpage')
     end
   end

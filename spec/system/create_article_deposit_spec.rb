@@ -55,6 +55,9 @@ RSpec.describe 'Create an article deposit' do
     expect(page).to have_css('.breadcrumb-item', text: 'Article deposit')
 
     expect(page).to have_css('h1', text: 'Article deposit')
+    expect(page).to have_css('h2', text: 'Upload your article')
+    expect(page).to have_css('h2 .required', text: '*')
+    expect(page).to have_css('h2 .visually-hidden', text: '(required)', visible: :all)
 
     # Validate blank DOI submission
     click_link_or_button('Get publication info from DOI/PMCID')
