@@ -32,32 +32,33 @@
     to
     <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :last_deposited_end, label: 'Date last deposited end', hidden_label: true, container_classes: 'col-md-5 ms-2') %>
   </div>
-  <%= render Elements::Forms::LabelComponent.new(form:, field_name: :collection_ids, label_text: 'Collection(s)', classes: 'mb-2') %>
-  <%= render Elements::Forms::HelpTextComponent.new(id: 'collection-ids-help') do %>
+  <% collection_ids_help = capture do %>
     <ul>
       <li>To include all collections in the report, do not make any selections from this list.</li>
       <li>To select multiple collections, hold down the command button for Mac, or hold down the control button for Windows.</li>
     </ul>
   <% end %>
-  <div class="mb-4">
-  <%= form.collection_select :collection_ids, @collections, :id, :title, { multiple: true }, class: 'form-select' %>
-  </div>
+  <%= render SdrViewComponents::Forms::SelectFieldComponent.new(
+        form:, field_name: :collection_ids, options: @collections.map { |collection| [collection.title, collection.id] },
+        label_text: 'Collection(s)', label_classes: 'mb-2', help_text: collection_ids_help,
+        container_classes: 'mb-4', input_multiple: true
+      ) %>
   <div class="row">
     <div class="col-md-6">
-      <%= render Elements::Forms::FieldsetComponent.new(label: 'Item deposit state', classes: 'pane-section mb-2') do %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :draft_not_deposited_state, label: 'Draft - not deposited') %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :deposit_in_progress_state, label: 'Deposit in progress') %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :deposited_state, label: 'Deposited') %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :version_draft_state, label: 'New version in draft') %>
+      <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Item deposit state', classes: 'pane-section mb-2') do %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :draft_not_deposited_state, checkbox_first: true, label_text: 'Draft - not deposited') %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :deposit_in_progress_state, checkbox_first: true, label_text: 'Deposit in progress') %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :deposited_state, checkbox_first: true, label_text: 'Deposited') %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :version_draft_state, checkbox_first: true, label_text: 'New version in draft') %>
        <% end %>
     </div>
     <div class="col-md-6">
-      <%= render Elements::Forms::FieldsetComponent.new(label: 'Item review state', classes: 'pane-section mb-2') do %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :pending_review_state, label: 'Pending review') %>
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :returned_state, label: 'Returned') %>
+      <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Item review state', classes: 'pane-section mb-2') do %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :pending_review_state, checkbox_first: true, label_text: 'Pending review') %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :returned_state, checkbox_first: true, label_text: 'Returned') %>
       <% end %>
     </div>
   </div>
 
-  <%= render Elements::Forms::SubmitComponent.new(label: 'Submit', classes: 'mt-4') %>
+  <%= render SdrViewComponents::Forms::SubmitComponent.new(label: 'Submit', classes: 'mt-4') %>
 <% end %>
