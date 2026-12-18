@@ -3,7 +3,7 @@
   <div class="form-check">
     <%= form.radio_button :use_citation, 'false', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
     <%= form.label :use_citation_false, helpers.t('work_form.fields.related_works.identifier.label.html'), class: 'form-check-label' %>
-    <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :identifier, label: helpers.t('work_form.fields.related_works.identifier.label.html'), hidden_label: true, data: { related_work_target: 'identifier' }, container_classes: 'mb-4') %>
+    <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :identifier, label_text: helpers.t('work_form.fields.related_works.identifier.label.html'), label_hidden: true, container_data: { related_work_target: 'identifier' }, container_classes: 'mb-4') %>
   </div>
   <div class="form-check">
     <%= form.radio_button :use_citation, 'true', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>

@@ -2,15 +2,15 @@
 
 <%= form_with model: contact_form, url: contacts_path(modal:, welcome:), data: { controller: 'contact recaptcha', action: 'submit->recaptcha#refresh' } do |form| %>
 
-  <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :name,
-                                                     label: 'What is your name?', container_classes: 'mb-3') %>
+  <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :name,
+                                                              label_text: 'What is your name?', container_classes: 'mb-3') %>
 
   <%= render Elements::Forms::EmailFieldComponent.new(form:, field_name: :email_address,
                                                       label: 'What is your email address? *', container_classes: 'mb-3', required: true) %>
 
-  <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :affiliation,
-                                                     label: 'What is your Stanford affiliation? (e.g., student, staff, faculty, etc.) *',
-                                                     container_classes: 'mb-3', required: true) %>
+  <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :affiliation,
+                                                              label_text: 'What is your Stanford affiliation? (e.g., student, staff, faculty, etc.) *',
+                                                              container_classes: 'mb-3', input_required: true) %>
 
   <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :help_how,
                                                        input_data: { 'contact-target': 'helpHow' },
