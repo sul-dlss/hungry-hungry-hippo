@@ -1,10 +1,9 @@
 <%= tag.div class: classes do %>
-  <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Admin functions
-  </button>
+  <%= render SdrViewComponents::Elements::ButtonComponent.new(label: 'Admin functions', variant: :primary, classes: 'dropdown-toggle',
+                                                              data: { bs_toggle: 'dropdown' }, aria: { expanded: false }) %>
   <ul class="dropdown-menu dropdown-menu-end">
     <% functions.each do |function| %>
-      <%= function %>
+      <li><%= function %></li>
     <% end %>
   </ul>
 <% end %>
