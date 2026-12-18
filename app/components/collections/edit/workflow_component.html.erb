@@ -32,14 +32,12 @@
 
       <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Enable Article Workflow', mark_required: true) do %>
         <div class="row ms-0">
-          <div class="form-check col-md-2">
-            <%= form.radio_button :article_deposit_enabled, true, class: 'form-check-input', data: { workflow_target: 'articleEnabledOption', action: 'change->workflow#toggleWorkflows' } %>
-            <%= form.label :article_deposit_enabled, 'Yes', class: 'form-check-label', value: true %>
-          </div>
-          <div class="form-check col-md-2">
-            <%= form.radio_button :article_deposit_enabled, false, class: 'form-check-input', data: { workflow_target: 'articleDisabledOption', action: 'change->workflow#toggleWorkflows' } %>
-            <%= form.label :article_deposit_enabled, 'No', class: 'form-check-label', value: false %>
-          </div>
+          <%= render SdrViewComponents::Forms::RadioButtonComponent.new(form:, field_name: :article_deposit_enabled, input_value: true, label_text: 'Yes',
+                                                                        container_classes: 'col-md-2', radio_first: true,
+                                                                        input_data: { workflow_target: 'articleEnabledOption', action: 'change->workflow#toggleWorkflows' }) %>
+          <%= render SdrViewComponents::Forms::RadioButtonComponent.new(form:, field_name: :article_deposit_enabled, input_value: false, label_text: 'No',
+                                                                        container_classes: 'col-md-2', radio_first: true,
+                                                                        input_data: { workflow_target: 'articleDisabledOption', action: 'change->workflow#toggleWorkflows' }) %>
         </div>
       <% end %>
       <p class="mt-2"><%= t('collection_form.fields.article_workflow.following_text_html') %></p>
@@ -55,14 +53,12 @@
 
       <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Enable GitHub Integration Workflow', mark_required: true) do %>
         <div class="row ms-0">
-          <div class="form-check col-md-2">
-            <%= form.radio_button :github_deposit_enabled, true, class: 'form-check-input', data: { workflow_target: 'githubEnabledOption', action: 'change->workflow#toggleWorkflows' } %>
-            <%= form.label :github_deposit_enabled, 'Yes', class: 'form-check-label', value: true %>
-          </div>
-          <div class="form-check col-md-2">
-            <%= form.radio_button :github_deposit_enabled, false, class: 'form-check-input', data: { workflow_target: 'githubDisabledOption', action: 'change->workflow#toggleWorkflows' } %>
-            <%= form.label :github_deposit_enabled, 'No', class: 'form-check-label', value: false %>
-          </div>
+          <%= render SdrViewComponents::Forms::RadioButtonComponent.new(form:, field_name: :github_deposit_enabled, input_value: true, label_text: 'Yes',
+                                                                        container_classes: 'col-md-2', radio_first: true,
+                                                                        input_data: { workflow_target: 'githubEnabledOption', action: 'change->workflow#toggleWorkflows' }) %>
+          <%= render SdrViewComponents::Forms::RadioButtonComponent.new(form:, field_name: :github_deposit_enabled, input_value: false, label_text: 'No',
+                                                                        container_classes: 'col-md-2', radio_first: true,
+                                                                        input_data: { workflow_target: 'githubDisabledOption', action: 'change->workflow#toggleWorkflows' }) %>
         </div>
       <% end %>
       <p><%= t('collection_form.fields.github_workflow.following_text_html') %></p>
