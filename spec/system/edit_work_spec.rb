@@ -432,7 +432,7 @@ RSpec.describe 'Edit a work' do
         find('.nav-link', text: with_required_tab_mark('Manage files')).click
         expect(content.content_files.size).to eq 1
         expect(page).to have_text('my_file.txt') # filename in object
-        expect(page).to have_no_css('#content-files-search') # no search box for files with only single file
+        expect(page).to have_no_field('Search files') # no search box for files with only single file
       end
     end
 
@@ -447,7 +447,7 @@ RSpec.describe 'Edit a work' do
         expect(page).to have_css('h1', text: title_fixture)
 
         find('.nav-link', text: with_required_tab_mark('Manage files')).click
-        expect(page).to have_css('#content-files-search') # show search box for files because we changed setting
+        expect(page).to have_field('Search files') # show search box for files because we changed setting
         expect(page).to have_text('my_file.txt') # filename in object
         expect(content.content_files.size).to eq 1
 
@@ -458,14 +458,14 @@ RSpec.describe 'Edit a work' do
 
         # search for the first file, which will hide the display of the second file
         within('div#content-files') do
-          fill_in('content-files-search', with: 'my_file')
+          fill_in('Search files', with: 'my_file')
           click_link_or_button 'Search'
         end
         expect(page).to have_no_text('hippo.png')
 
         # search for bogus, which will hide the display of both files and show a message
         within('div#content-files') do
-          fill_in('content-files-search', with: 'bogus')
+          fill_in('Search files', with: 'bogus')
           click_link_or_button 'Search'
         end
         expect(page).to have_no_text('hippo.png')
@@ -474,7 +474,7 @@ RSpec.describe 'Edit a work' do
 
         # clear search, showing both results again
         within('div#content-files') do
-          fill_in('content-files-search', with: '')
+          fill_in('Search files', with: '')
           click_link_or_button 'Search'
         end
         expect(page).to have_text('hippo.png')
