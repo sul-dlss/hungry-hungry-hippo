@@ -41,7 +41,7 @@
                                                          container_classes: 'mb-4', required: true) %>
 
   <% if recaptcha_error %>
-    <div class="alert alert-danger mb-3" role="alert">reCAPTCHA challenge failed. Please contact us at the email below.</div>
+    <%= render SdrViewComponents::Elements::AlertComponent.new(variant: :danger, classes: 'mb-3', text: 'reCAPTCHA challenge failed. Please contact us at the email below.') %>
   <% end %>
 
   <div class="mb-3">
