@@ -3,42 +3,52 @@
 require 'rails_helper'
 
 RSpec.describe Elements::Forms::SelectDayFieldComponent, type: :component do
-  let(:form) { ActionView::Helpers::FormBuilder.new(nil, work_form, vc_test_view_context, {}) }
-  let(:work_form) { WorkForm.new }
-  let(:field_name) { 'publication_date' }
-  let(:help_text) { 'About this field' }
+  let(:form) do
+    ActionView::Helpers::FormBuilder.new('work[publication_date_attributes]', date_form, vc_test_view_context,
+                                         { html: { id: 'work-form' } })
+  end
+  let(:date_form) { DateForm.new(year: 2020, month: 3, day: 4) }
+  let(:field_name) { :day }
 
   it 'creates field with label' do
-    render_inline(described_class.new(form:, field_name:, required: false, label: 'Day'))
-    expect(page).to have_css('label.form-label:not(.visually-hidden)', text: 'Day')
-    expect(page).to have_css('select.form-select:not(.is-invalid)')
+    render_inline(described_class.new(form:, field_name:, label_text: 'Day',
+                                      input_data: { action: 'form-date#update' }))
+
+    expect(page).to have_css('div:not([class]) > label.form-label:not(.visually-hidden)' \
+                             '[for="work_publication_date_attributes_day"]', text: 'Day')
+    expect(page).to have_css('label + select#work_publication_date_attributes_day.form-select:not(.is-invalid)' \
+                             '[name="work[publication_date_attributes][day]"][form="work-form"]' \
+                             '[data-action="form-date#update"]:not([aria-invalid])')
     expect(page).to have_css('option[value=""]', text: '')
     expect(page).to have_css('option[value="1"]', text: '1')
+    expect(page).to have_css('option[value="4"][selected]')
     expect(page.all('option').length).to eq(32)
     expect(page).to have_no_css('p.form-text')
-    expect(page).to have_no_css('div.invalid-feedback.is-invalid')
+    expect(page).to have_no_css('div.invalid-feedback')
   end
 
   context 'when help text is provided' do
     it 'creates field with help text' do
-      render_inline(described_class.new(form:, field_name:, help_text:, label: 'Day'))
-      expect(page).to have_css('label.form-label:not(.visually-hidden)', text: 'Day')
-      expect(page).to have_css('select.form-select:not(.is-invalid)')
-      expect(page).to have_css('p.form-text')
-      expect(page).to have_no_css('div.invalid-feedback.is-invalid')
+      render_inline(described_class.new(form:, field_name:, label_text: 'Day', help_text: 'About this field'))
+
+      expect(page).to have_css('label + div > p.form-text#work_publication_date_attributes_day_help',
+                               text: 'About this field')
+      expect(page).to have_css('div + select[aria-describedby="work_publication_date_attributes_day_help"]')
     end
   end
 
   context 'when field has an error' do
     before do
-      work_form.errors.add(field_name, 'is required')
+      date_form.errors.add(field_name, 'is required')
     end
 
     it 'creates field with invalid feedback' do
-      render_inline(described_class.new(form:, field_name:, required: true))
+      render_inline(described_class.new(form:, field_name:, label_text: 'Day', mark_required: true))
 
-      expect(page).to have_css('.form-select.is-invalid')
-      expect(page).to have_css('div.invalid-feedback.is-invalid', text: 'is required')
+      expect(page).to have_css('select.form-select.is-invalid[aria-invalid="true"][aria-required="true"]' \
+                               '[aria-describedby="work_publication_date_attributes_day_error"]')
+      expect(page).to have_css('select + div.invalid-feedback.is-invalid#work_publication_date_attributes_day_error',
+                               text: 'is required')
     end
   end
 end
