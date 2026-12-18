@@ -22,7 +22,7 @@ RSpec.describe Works::Edit::AbstractComponent, type: :component do
     it 'does not mark the abstract field as required' do
       render_inline(described_class.new(form:, mark_abstract_required: false))
 
-      expect(page).to have_css('label', exact_text: 'Abstract')
+      expect(page).to have_css('label', exact_text: 'Abstract', normalize_ws: true)
     end
   end
 
