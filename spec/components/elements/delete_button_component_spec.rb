@@ -5,9 +5,9 @@ require 'rails_helper'
 RSpec.describe Elements::DeleteButtonComponent, type: :component do
   it 'renders the button label' do
     render_inline(described_class.new)
-    expect(page).to have_css('.btn.btn-outline-primary.px-0')
+    expect(page).to have_css('.icon-button.btn.btn-outline-primary.px-0')
     expect(page).to have_css('span.visually-hidden', text: 'Clear')
-    expect(page).to have_css('i.bi.bi-trash')
+    expect(page).to have_css('i.bi.bi-trash[aria-hidden="true"]')
   end
 
   context 'with data' do
