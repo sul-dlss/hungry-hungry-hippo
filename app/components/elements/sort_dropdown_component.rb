@@ -4,9 +4,7 @@ module Elements
   # Component for rendering a dropdown of sorting options.
   class SortDropdownComponent < ApplicationComponent
     renders_many :sort_options, lambda { |label:, link:|
-      tag.li do
-        link_to label, link, class: 'dropdown-item'
-      end
+      SdrViewComponents::Elements::Navigation::DropdownLinkComponent.new(label:, link:)
     }
 
     def initialize(classes: [])

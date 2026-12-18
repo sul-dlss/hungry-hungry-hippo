@@ -1,10 +1,9 @@
 <%= tag.div class: classes do %>
-  <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Sort by
-  </button>
+  <%= render SdrViewComponents::Elements::ButtonComponent.new(label: 'Sort by', variant: :'outline-primary', classes: 'dropdown-toggle',
+                                                              data: { bs_toggle: 'dropdown' }, aria: { expanded: false }) %>
   <ul class="dropdown-menu dropdown-menu-end">
     <% sort_options.each do |option| %>
-      <%= option %>
+      <li><%= option %></li>
     <% end %>
   </ul>
 <% end %>

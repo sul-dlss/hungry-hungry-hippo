@@ -4,9 +4,7 @@ module Admin
   # Component for rendering a dropdown of functions.
   class FunctionDropdownComponent < ApplicationComponent
     renders_many :functions, lambda { |label:, link:, data: {}|
-      tag.li do
-        link_to label, link, class: 'dropdown-item', data:
-      end
+      SdrViewComponents::Elements::Navigation::DropdownLinkComponent.new(label:, link:, data:)
     }
 
     def initialize(classes: [])
