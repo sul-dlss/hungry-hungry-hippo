@@ -18,6 +18,7 @@ RSpec.describe 'Show home' do
     # escape sequence, which will prevent the have_text matcher from working
     expect(page).to have_text(strip_tags(I18n.t('banner.home_html')).gsub('&#39;', "'"))
     expect(page).to have_text('Sign up for our newsletter')
+    expect(page).to have_button('Subscribe', type: 'submit', name: 'subscribe', id: 'mc-embedded-subscribe')
     expect(page).to have_css('.quote-card', text: 'I am definitely hearing more')
     expect(page).to have_css('.quote-card', count: 7)
     credit = page.find('.hero .position-absolute.bottom-0.start-0').text
