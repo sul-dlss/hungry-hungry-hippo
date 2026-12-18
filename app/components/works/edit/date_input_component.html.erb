@@ -26,8 +26,8 @@
   <% if with_approximate? %>
     <div class="row">
       <div class="col">
-        <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :approximate, label: helpers.t('work_form.fields.date.approximate.label'),
-                                                          data: { form_date_target: 'approximate', action: 'form-date#update' }) %>
+        <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :approximate, checkbox_first: true, label_text: helpers.t('work_form.fields.date.approximate.label'),
+                                                                   input_data: { form_date_target: 'approximate', action: 'form-date#update' }) %>
       </div>
     </div>
   <% end %>

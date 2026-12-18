@@ -17,7 +17,7 @@ module Works
       attr_reader :form, :work, :collection, :classes, :data, :deposit_label
 
       def call
-        render Elements::Forms::SubmitComponent.new(form_id: form&.id, label:, classes:, data:, value:)
+        render SdrViewComponents::Forms::SubmitComponent.new(form_id: form&.id, label:, classes:, data:, value:)
       end
 
       def render?
