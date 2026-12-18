@@ -109,4 +109,24 @@ RSpec.describe Articles::Edit::LookupTableComponent, type: :component do
       expect(rows[4]).to have_css('turbo-frame#extract-abstract[src="/abstracts/new?doi=10.10%2Fdoi"]')
     end
   end
+
+  context 'when an abstract has been extracted' do
+    let(:component) { described_class.new(article_work_form:, extracted_abstract: 'An extracted abstract.', form:) }
+    let(:abstract) { nil }
+
+    before do
+      article_work_form.content_id = 12
+    end
+
+    it 'renders the article details table with the extracted abstract' do
+      render_inline(component)
+
+      table = page.find('table#article-table[aria-label="Details for the article"]')
+      rows = table.all('tr')
+
+      expect(rows[4]).to have_css('th', text: 'Abstract')
+      expect(rows[4]).to have_field('extracted_abstract', with: 'An extracted abstract.')
+      expect(rows[4]).to have_link('Clear abstract', href: '/abstracts/new?content_id=12&doi=10.10%2Fdoi')
+    end
+  end
 end
