@@ -1,5 +1,5 @@
 <div data-controller="release" class="pane-section">
-  <%= render Elements::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.release_option.label'), tooltip: helpers.t('collection_form.fields.release_option.tooltip_html'), mark_required: true) do %>
+  <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.release_option.label'), tooltip: helpers.t('collection_form.fields.release_option.tooltip_html'), mark_required: true) do %>
     <div class="form-check">
       <div class="ps-2">
         <%= form.radio_button :release_option, 'immediate',
@@ -14,16 +14,16 @@
         <%= form.label :release_option_depositor_selects, helpers.t('collection_form.fields.release_option.options.depositor_selects'), class: 'form-check-label' %>
       </div>
       <div class="ps-2">
-        <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :release_duration,
-                                                             options: release_duration_options,
-                                                             label: 'Release duration',
-                                                             hidden_label: true,
-                                                             data: { release_target: 'releaseDuration' }) %>
+        <%= render SdrViewComponents::Forms::SelectFieldComponent.new(form:, field_name: :release_duration,
+                                                                      options: release_duration_options,
+                                                                      label_text: 'Release duration',
+                                                                      label_hidden: true,
+                                                                      container_data: { release_target: 'releaseDuration' }) %>
       </div>
     </div>
   <% end %>
 </div>
-<%= render Elements::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.access.label'), tooltip: helpers.t('collection_form.fields.access.tooltip_html'), classes: 'pane-section', mark_required: true) do %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.access.label'), tooltip: helpers.t('collection_form.fields.access.tooltip_html'), classes: 'pane-section', mark_required: true) do %>
 
   <p>
     Files that have been explicitly "hidden" in the file upload section
@@ -54,9 +54,9 @@
     </div>
   </div>
 <% end %>
-<%= render Elements::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.doi_option.label'),
-                                                  tooltip: helpers.t('collection_form.fields.doi_option.tooltip_html'),
-                                                  classes: 'pane-section', mark_required: true) do |component| %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: helpers.t('collection_form.fields.doi_option.label'),
+                                                           tooltip: helpers.t('collection_form.fields.doi_option.tooltip_html'),
+                                                           classes: 'pane-section', mark_required: true) do |component| %>
   <% component.with_help_link do %>
     <%= helpers.link_to_new_tab('What is a DOI?', 'https://sdr.library.stanford.edu/documentation/purls-dois-and-orcid-ids') %>
   <% end %>
