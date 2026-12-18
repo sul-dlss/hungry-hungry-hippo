@@ -1,8 +1,7 @@
-<div class="mb-5">
-  <%= render Edit::LabelComponent.new(label_text: 'Communication preferences for Managers and Depositors') %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: 'Communication preferences for Managers and Depositors', classes: 'mb-5') do %>
   <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:,
                                                              field_name: :email_when_participants_changed, checkbox_first: true,
                                                              label_text: 'Send email to Collection Managers and Reviewers ' \
                                                                          '(see Workflow section of form) when participants are added/removed.') %>
   <%= render SdrViewComponents::Forms::CheckboxComponent.new(form:, field_name: :email_depositors_status_changed, checkbox_first: true, label_text: 'Send email to Depositors who have been added or removed.') %>
-</div>
+<% end %>
