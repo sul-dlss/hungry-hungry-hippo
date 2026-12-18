@@ -347,6 +347,7 @@ en:
             <li>Depositors will be allowed to choose any license.</li>
           </ul>
       custom_rights_statement_instructions:
+        label: 'Instructions for depositors'
         validations:
           blank: "Instructions are required"
       custom_rights_statement_option:
@@ -402,6 +403,7 @@ en:
         validations:
           minimum: 'At least one manager is required'
       provided_custom_rights_statement:
+        label: 'Custom use statement'
         validations:
           blank: "A custom use statement is required"
       related_links:

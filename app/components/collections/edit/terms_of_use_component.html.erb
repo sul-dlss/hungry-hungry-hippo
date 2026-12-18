@@ -1,18 +1,21 @@
 <div class="pane-section">
-  <%= render Elements::Forms::FieldsetComponent.new(label: helpers.t('collection_form.panes.terms_of_use.use_statement_label'), data: { controller: 'radio' }, mark_required: true) do %>
-    <div class="form-check">
-      <%= form.radio_button :custom_rights_statement_option, 'no', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
-      <%= form.label :custom_rights_statement_option_no, helpers.t('collection_form.panes.terms_of_use.use_statement_options.nope'), class: 'form-check-label' %>
-    </div>
-    <div class="form-check pt-2">
-      <%= form.radio_button :custom_rights_statement_option, 'provided', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
-      <%= form.label :custom_rights_statement_option_provided, helpers.t('collection_form.panes.terms_of_use.use_statement_options.provided'), class: 'form-check-label' %>
-      <%= form.text_area :provided_custom_rights_statement, class: 'form-control my-3', rows: 2, maxlength: 1000 %>
-    </div>
-    <div class="form-check pt-2">
-      <%= form.radio_button :custom_rights_statement_option, 'depositor_selects', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
-      <%= form.label :custom_rights_statement_option_depositor_selects, helpers.t('collection_form.panes.terms_of_use.use_statement_options.depositor_selects'), class: 'form-check-label' %>
-      <%= form.text_area :custom_rights_statement_instructions, class: 'form-control my-3', rows: 2, maxlength: 1000, value: helpers.t('collection_form.default_use_statement_instructions') %>
-    </div>
+  <%= render SdrViewComponents::Forms::RadioButtonGroupComponent.new(form:, field_name: :custom_rights_statement_option,
+                                                                     label: helpers.t('collection_form.panes.terms_of_use.use_statement_label'),
+                                                                     data: { controller: 'radio' }, mark_required: true) do |group| %>
+    <% group.with_radio_button(input_value: 'no', label_text: helpers.t('collection_form.panes.terms_of_use.use_statement_options.nope'),
+                               radio_first: true, input_data: { radio_target: 'radio', action: 'radio#toggle' }) %>
+    <% group.with_radio_button(input_value: 'provided', label_text: helpers.t('collection_form.panes.terms_of_use.use_statement_options.provided'),
+                               radio_first: true, container_classes: 'pt-2', input_data: { radio_target: 'radio', action: 'radio#toggle' }) do %>
+      <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :provided_custom_rights_statement,
+                                                                 label_text: helpers.t('collection_form.fields.provided_custom_rights_statement.label'), label_hidden: true,
+                                                                 input_classes: 'my-3', input_rows: 2, input_maxlength: 1000) %>
+    <% end %>
+    <% group.with_radio_button(input_value: 'depositor_selects', label_text: helpers.t('collection_form.panes.terms_of_use.use_statement_options.depositor_selects'),
+                               radio_first: true, container_classes: 'pt-2', input_data: { radio_target: 'radio', action: 'radio#toggle' }) do %>
+      <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :custom_rights_statement_instructions,
+                                                                 label_text: helpers.t('collection_form.fields.custom_rights_statement_instructions.label'), label_hidden: true,
+                                                                 input_classes: 'my-3', input_rows: 2, input_maxlength: 1000,
+                                                                 input_value: helpers.t('collection_form.default_use_statement_instructions')) %>
+    <% end %>
   <% end %>
 </div>
