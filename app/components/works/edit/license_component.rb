@@ -32,6 +32,10 @@ module Works
         show_help_text ? helpers.t('work_form.fields.license.help_text') : nil
       end
 
+      def help_link
+        tag.span(helpers.link_to_new_tab('Get help selecting a license', license_help_url), class: 'ms-4')
+      end
+
       def license_options
         @license_presenter.options
       end
