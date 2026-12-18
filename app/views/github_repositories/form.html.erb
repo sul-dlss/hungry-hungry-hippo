@@ -20,6 +20,6 @@
 
   <div class="d-flex my-5">
     <%= render Elements::CancelButtonComponent.new(link: collection_path(@collection.druid), classes: 'me-2') %>
-    <%= render Elements::Forms::SubmitComponent.new(label: 'Next') %>
+    <%= render SdrViewComponents::Forms::SubmitComponent.new(label: 'Next') %>
   </div>
 <% end %>
