@@ -59,7 +59,7 @@
 
       <%# Orcid fields %>
       <div data-contributors-target="orcidSection">
-        <%= render Elements::Forms::LabelComponent.new(form:, field_name: :orcid, label_text: 'Enter ORCID iD', mark_required: true) %>
+        <%= render SdrViewComponents::Forms::LabelComponent.new(form:, field_name: :orcid, text: 'Enter ORCID iD', mark_required: true) %>
         <div class="row mb-2">
           <div class="col-lg-9">
             <div class="input-group">
@@ -86,12 +86,12 @@
 
         <div class="row">
           <div class="col">
-            <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :first_name, label: 'First name', container_classes: 'mb-4', tooltip: helpers.t('form.fields.contributors.orcid_name.tooltip_html'),
-                                                               input_data: { contributors_target: 'orcidFirstNameInput', disabled: orcid_name_input_disabled? }, disabled: orcid_name_input_disabled?, mark_required: true) %>
+            <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :first_name, label_text: 'First name', container_classes: 'mb-4', label_tooltip: helpers.t('form.fields.contributors.orcid_name.tooltip_html'),
+                                                                        input_data: { contributors_target: 'orcidFirstNameInput', disabled: orcid_name_input_disabled? }, input_disabled: orcid_name_input_disabled?, label_mark_required: true, mark_required: true) %>
           </div>
           <div class="col">
-            <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :last_name, label: 'Last name', container_classes: 'mb-4',
-                                                               input_data: { contributors_target: 'orcidLastNameInput', disabled: orcid_name_input_disabled? }, disabled: orcid_name_input_disabled?) %>
+            <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :last_name, label_text: 'Last name', container_classes: 'mb-4',
+                                                                        input_data: { contributors_target: 'orcidLastNameInput', disabled: orcid_name_input_disabled? }, input_disabled: orcid_name_input_disabled?) %>
           </div>
         </div>
       </div>
@@ -100,10 +100,10 @@
       <div data-contributors-target="notOrcidSection">
         <div class="row">
           <div class="col">
-            <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :first_name, label: 'First name', tooltip: helpers.t('form.fields.contributors.first_name.tooltip_html'), container_classes: 'mb-4', mark_required: true) %>
+            <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :first_name, label_text: 'First name', label_tooltip: helpers.t('form.fields.contributors.first_name.tooltip_html'), container_classes: 'mb-4', label_mark_required: true, mark_required: true) %>
           </div>
           <div class="col">
-            <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :last_name, label: 'Last name', container_classes: 'mb-4', mark_required: true) %>
+            <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :last_name, label_text: 'Last name', container_classes: 'mb-4', label_mark_required: true, mark_required: true) %>
           </div>
         </div>
       </div>
@@ -138,15 +138,15 @@
         <%# Stanford degree granting institution fields %>
         <div data-contributors-target="degreeGrantingSuborganizationSection">
           <%= form.hidden_field :organization_name, value: WorkForm::STANFORD_UNIVERSITY %>
-          <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :suborganization_name, label: 'Department / Institute / Center', label_classes: 'fw-bold', container_classes: 'mb-5') %>
+          <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :suborganization_name, label_text: 'Department / Institute / Center', label_classes: 'fw-bold', container_classes: 'mb-5') %>
         </div>
         <%# Not Stanford degree granting institution fields %>
-        <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :organization_name, label: organization_label, label_classes: 'fw-bold', container_classes: 'mb-5', data: { contributors_target: 'degreeGrantingOrganizationSection' }, mark_required: true) %>
+        <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :organization_name, label_text: organization_label, label_classes: 'fw-bold', container_classes: 'mb-5', container_data: { contributors_target: 'degreeGrantingOrganizationSection' }, label_mark_required: true, mark_required: true) %>
       </div>
 
       <%# Not degree granting institution fields %>
       <div data-contributors-target="notDegreeGrantingSection">
-        <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :organization_name, label: organization_label, label_classes: 'fw-bold', tooltip: helpers.t('form.fields.contributors.organization_name.tooltip_html'), container_classes: 'mb-5', mark_required: true) %>
+        <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :organization_name, label_text: organization_label, label_classes: 'fw-bold', label_tooltip: helpers.t('form.fields.contributors.organization_name.tooltip_html'), container_classes: 'mb-5', label_mark_required: true, mark_required: true) %>
       </div>
 
     <% end %>

@@ -58,10 +58,10 @@
       If you don't have a DOI or PMCID please use the <%= link_to 'full deposit form', new_work_path(collection_druid: @collection.druid) %> to deposit your item.
     <% end %>
 
-    <%= render Elements::Forms::LabelComponent.new(form:, field_name: :identifier,
-                                                   label_text: I18n.t('article_form.fields.identifier.label'),
-                                                   tooltip: I18n.t('article_form.fields.identifier.tooltip_html'),
-                                                   mark_required: true, classes: 'fw-bold') %>
+    <%= render SdrViewComponents::Forms::LabelComponent.new(form:, field_name: :identifier,
+                                                            text: I18n.t('article_form.fields.identifier.label'),
+                                                            tooltip: I18n.t('article_form.fields.identifier.tooltip_html'),
+                                                            mark_required: true, classes: 'fw-bold') %>
     <div class="d-flex align-items-center">
       <%= form.text_field :identifier, class: 'form-control w-50',
                                        aria: SdrViewComponents::Forms::InvalidFeedbackSupport.arias_for(form:, field_name: :identifier),
