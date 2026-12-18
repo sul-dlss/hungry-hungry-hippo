@@ -17,7 +17,8 @@
   <%= render SdrViewComponents::Elements::HeadingComponent.new(level: :h1, text: 'Article deposit', classes: 'mb-3') %>
   <%= render SdrViewComponents::Elements::AlertComponent.new(variant: :danger, text: t('article_form.messages.validation')) if defined?(@valid) && !@valid %>
 
-  <%= render Edit::LabelComponent.new(label_text: 'Upload your article', mark_required: true) %>
+  <%# A view has no mark_label_required, so the required marker is written out. %>
+  <%= render SdrViewComponents::Elements::HeadingComponent.new(level: :h2, classes: 'form-label fw-bold fs-6 lh-base') do %>Upload your article&nbsp;<span class="required">*</span><span class="visually-hidden"> (required)</span><% end %>
 
   <%# This is a "fake" form to allow rendering the file validation errors. %>
   <%= form_with(model: @article_form, data: { form_error_target: 'filesInvalidFeedback' }) do |form| %>

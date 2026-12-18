@@ -15,7 +15,7 @@ RSpec.describe Works::Edit::TermsOfUseComponent, type: :component do
     it 'renders the terms' do
       render_inline(described_class.new(form:, collection:))
 
-      expect(page).to have_css('label', text: 'Additional terms of use')
+      expect(page).to have_css('h3', text: with_required_field_mark('Additional terms of use'))
       expect(page).to have_css('p', text: custom_rights_statement_fixture)
       expect(page).to have_field('custom_rights_statement', type: 'hidden', with: custom_rights_statement_fixture)
     end

@@ -177,7 +177,7 @@ RSpec.describe 'Create a work deposit' do
       choose('On this date')
       fill_in 'Release date', with: (Time.zone.today + 1.day).strftime('%m/%d/%Y')
 
-      expect(page).to have_css('label', text: 'Individual file visibility')
+      expect(page).to have_css('h3', text: 'Individual file visibility')
 
       # Clicking on Next to go to license tab
       click_link_or_button('Next')
@@ -239,7 +239,7 @@ RSpec.describe 'Create a work deposit' do
       find('.nav-link', text: with_required_tab_mark('Access settings')).click
       expect(page).to have_css('.nav-link.active', text: with_required_tab_mark('Access settings'))
 
-      expect(page).to have_css('label', text: 'Download access')
+      expect(page).to have_css('h3', text: 'Download access')
       select('Everyone', from: 'work_access')
 
       # Clicking on Next to go to Deposit

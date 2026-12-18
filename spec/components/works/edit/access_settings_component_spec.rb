@@ -35,6 +35,7 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
     it 'states the access and renders a hidden field' do
       render_inline(described_class.new(form:, collection:))
 
+      expect(page).to have_css('h3', text: with_required_field_mark('Download access'))
       expect(page).to have_text('The files in your deposit will be downloadable by the Stanford Community.')
       expect(page).to have_field('access', type: 'hidden', with: 'stanford')
     end
@@ -47,7 +48,8 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
       expect(page).to have_text('Your files will be available shortly after the deposit is completed.')
       expect(page).to have_field('release_option', type: 'hidden', with: 'immediate')
       expect(page).to have_no_css('fieldset')
-      expect(page).to have_css('label', text: 'Release date')
+      expect(page).to have_css('h3', text: with_required_field_mark('Release date'))
+      expect(page).to have_no_css('label', text: 'Release date')
     end
   end
 
@@ -120,6 +122,7 @@ RSpec.describe Works::Edit::AccessSettingsComponent, type: :component do
     it 'shows the individual file visibility option' do
       render_inline(described_class.new(form:, collection:))
 
+      expect(page).to have_css('h3', exact_text: 'Individual file visibility')
       expect(page).to have_text('You can prevent individual files from being displayed on the public webpage')
     end
   end
