@@ -16,4 +16,10 @@ RSpec.describe Works::Edit::GlobusComponent, type: :component do
     expect(page).to have_link('Microsoft OneDrive', href: 'https://app.globus.org/file-manager?destination_id=fake7087-d32d-4588-8517-b2d0d32d53b8&destination_path=/uploads/jstanford/new&origin_id=9beecf19-601f-47b9-a15b-a0f34845abb1')
     expect(page).to have_button('Globus file transfer complete')
   end
+
+  it 'renders the instructions in a card' do
+    render_inline(described_class.new(content_obj:, globus_destination_path: destination_path))
+
+    expect(page).to have_css('div.card.my-3 > div.card-body', text: 'Click the link where your files are located')
+  end
 end
