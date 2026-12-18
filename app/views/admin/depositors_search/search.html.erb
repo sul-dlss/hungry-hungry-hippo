@@ -12,7 +12,7 @@
 
 <%= render SdrViewComponents::Elements::HeadingComponent.new(level: :h1, text: 'Get SUNet IDs of depositors', classes: 'mb-4') %>
 
-<%= render Elements::Forms::HelpTextComponent.new(id: 'depositor-search-help') do %>
+<%= render SdrViewComponents::Forms::HelpTextComponent.new(id: 'depositor-search-help') do %>
   <p>
     Enter one or more druids in the box below. These can be entered one per line or all on the same line separated by spaces, and can either include the prefix "druid:" for each or not. Output will include the druid(s) entered with the SUNet ID of its depositor.
   </p>
