@@ -12,11 +12,11 @@
                                                               label_text: 'What is your Stanford affiliation? (e.g., student, staff, faculty, etc.) *',
                                                               container_classes: 'mb-3', input_required: true) %>
 
-  <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :help_how,
-                                                       input_data: { 'contact-target': 'helpHow' },
-                                                       label: 'How can we help you? *', options: ContactForm::HELP_HOW_CHOICES,
-                                                       container_classes: 'mb-3', required: true,
-                                                       data: { action: 'change->contact#toggleCollectionCheckboxes' }) %>
+  <%= render SdrViewComponents::Forms::SelectFieldComponent.new(form:, field_name: :help_how,
+                                                                input_data: { 'contact-target': 'helpHow' },
+                                                                label_text: 'How can we help you? *', options: ContactForm::HELP_HOW_CHOICES,
+                                                                container_classes: 'mb-3', input_required: true,
+                                                                container_data: { action: 'change->contact#toggleCollectionCheckboxes' }) %>
 
   <div class="mb-3 d-none" data-contact-target="collectionSection">
     <%= render Elements::Forms::CheckboxComponent.new(form:, field_name: :faculty_student_staff_collection,

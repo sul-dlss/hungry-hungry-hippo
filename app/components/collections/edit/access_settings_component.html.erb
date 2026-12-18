@@ -14,11 +14,11 @@
         <%= form.label :release_option_depositor_selects, helpers.t('collection_form.fields.release_option.options.depositor_selects'), class: 'form-check-label' %>
       </div>
       <div class="ps-2">
-        <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :release_duration,
-                                                             options: release_duration_options,
-                                                             label: 'Release duration',
-                                                             hidden_label: true,
-                                                             data: { release_target: 'releaseDuration' }) %>
+        <%= render SdrViewComponents::Forms::SelectFieldComponent.new(form:, field_name: :release_duration,
+                                                                      options: release_duration_options,
+                                                                      label_text: 'Release duration',
+                                                                      label_hidden: true,
+                                                                      container_data: { release_target: 'releaseDuration' }) %>
       </div>
     </div>
   <% end %>
