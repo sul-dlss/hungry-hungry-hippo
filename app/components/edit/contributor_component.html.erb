@@ -73,7 +73,7 @@
             <% if user_orcid? %>
               <%= render SdrViewComponents::Elements::ButtonComponent.new(variant: 'link',
                                                                           data: { action: 'contributors#useMyOrcid' }) do %>
-                <%= helpers.orcid_icon(class: 'me-2') %>Use my ORCID iD
+                <%= helpers.orcid_icon(classes: 'me-2') %>Use my ORCID iD
                                                                           <% end %>
             <% end %>
           </div>
