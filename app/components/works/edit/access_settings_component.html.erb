@@ -26,7 +26,7 @@
         <% if fixed_release_date? %>
           <%= form.hidden_field :release_date %>
         <% else %>
-          <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :release_date, help_text: datepicker_help_text, label: 'Release date', hidden_label: true, container_classes: 'ms-2') %>
+          <%= render Elements::Forms::DatepickerComponent.new(form:, field_name: :release_date, help_text: datepicker_help_text, label_text: 'Release date', label_hidden: true, container_classes: 'ms-2') %>
         <% end %>
       </div>
     </div>
@@ -52,8 +52,8 @@
 <div class="pane-section">
   <%= render Edit::LabelComponent.new(label_text: 'Download access', mark_required: true) %>
   <% if depositor_selects_access? %>
-    <%= render Elements::Forms::SelectFieldComponent.new(form:, field_name: :access, options: access_options, width: 250,
-                                                         label: 'Who can download the files? If all files are hidden, this setting will apply if/when files are unhidden.') %>
+    <%= render SdrViewComponents::Forms::SelectFieldComponent.new(form:, field_name: :access, options: access_options, input_style: 'max-width: 250px;',
+                                                                  label_text: 'Who can download the files? If all files are hidden, this setting will apply if/when files are unhidden.') %>
   <% else %>
     <p>
       <%= collection_selects_access_message %>

@@ -75,7 +75,7 @@
 
         <%# For subsequent deposits, user can choose whether GitHub deposit is enabled. For initial, it will be enabled by default. %>
         <% if !@work_presenter.github_deposit_never_enabled? %>
-          <%= render Elements::Forms::FieldsetComponent.new(
+          <%= render SdrViewComponents::Forms::FieldsetComponent.new(
                 label: I18n.t('github_repository_work_form.fields.github_deposit_enabled.label'),
                 help_text: I18n.t('github_repository_work_form.fields.github_deposit_enabled.help_html'),
                 tooltip: I18n.t('github_repository_work_form.fields.github_deposit_enabled.tooltip_html'),

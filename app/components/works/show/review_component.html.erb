@@ -8,9 +8,9 @@
     <div class="form-check mb-3">
       <%= form.radio_button :review_option, 'reject', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
       <%= form.label :review_option_reject, 'Return with comments', class: 'form-check-label' %>
-      <%= render Elements::Forms::TextareaFieldComponent.new(form:, field_name: :reject_reason, label: 'Reason for returning', hidden_label: true) %>
+      <%= render SdrViewComponents::Forms::TextAreaComponent.new(form:, field_name: :reject_reason, label_text: 'Reason for returning', label_hidden: true) %>
     </div>
 
-    <%= render Elements::Forms::SubmitComponent.new(label: 'Submit') %>
+    <%= render SdrViewComponents::Forms::SubmitComponent.new(label: 'Submit') %>
   <% end %>
 <% end %>

@@ -2,18 +2,16 @@
 
 module Elements
   module Forms
-    # Component for form date fields
-    class DatepickerComponent < FieldComponent
-      def initialize(min: nil, max: nil, **args)
-        @min = min
-        @max = max
-        args[:container_classes] = merge_classes('field-container', args[:container_classes])
-        args[:input_classes] =
-          merge_classes(args[:readonly] ? 'form-control-plaintext' : 'form-control', args[:input_classes])
-        super(**args)
+    # Component for form date fields. SVC has no date field, so this stays local.
+    class DatepickerComponent < SdrViewComponents::Forms::FieldComponent
+      def initialize(**args)
+        # H3 renders help text after the error message.
+        super(variant: :help_text_below, **args)
       end
 
-      attr_reader :min, :max
+      def input_component
+        BasicDateFieldComponent.new(form:, field_name:, **input_args)
+      end
     end
   end
 end

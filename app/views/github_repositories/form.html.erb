@@ -11,15 +11,15 @@
 <%= form_with(model: @github_repository_form, data: { controller: 'form-invalid-focus' }) do |form| %>
   <%= form.hidden_field(:collection_druid) %>
 
-  <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :repository, label: I18n.t('github_repository_form.fields.github_repository.label'),
-                                                     tooltip: I18n.t('github_repository_form.fields.github_repository.tooltip_html'),
-                                                     help_text: sanitize(I18n.t('github_repository_form.fields.github_repository.help_text'),
-                                                                         tags: %w[ul li],
-                                                                         attributes: []),
-                                                     mark_required: true, label_classes: 'fw-bold') %>
+  <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :repository, label_text: I18n.t('github_repository_form.fields.github_repository.label'),
+                                                              label_tooltip: I18n.t('github_repository_form.fields.github_repository.tooltip_html'),
+                                                              help_text: sanitize(I18n.t('github_repository_form.fields.github_repository.help_text'),
+                                                                                  tags: %w[ul li],
+                                                                                  attributes: []),
+                                                              label_mark_required: true, mark_required: true, label_classes: 'fw-bold') %>
 
   <div class="d-flex my-5">
     <%= render Elements::CancelButtonComponent.new(link: collection_path(@collection.druid), classes: 'me-2') %>
-    <%= render Elements::Forms::SubmitComponent.new(label: 'Next') %>
+    <%= render SdrViewComponents::Forms::SubmitComponent.new(label: 'Next') %>
   </div>
 <% end %>
