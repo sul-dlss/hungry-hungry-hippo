@@ -64,11 +64,11 @@
 <% end %>
 
 <div class="mb-5">
-    <%= tag.button('Looking for a different collection?',
-                   type: 'button',
-                   class: 'btn btn-link p-0 align-baseline',
-                   data: {
-                     bs_toggle: 'modal',
-                     bs_target: '#request-collection-form-modal'
-                   }) %>
+    <%= render SdrViewComponents::Elements::ButtonComponent.new(label: 'Looking for a different collection?',
+                                                                variant: :link,
+                                                                classes: 'p-0 align-baseline',
+                                                                data: {
+                                                                  bs_toggle: 'modal',
+                                                                  bs_target: '#request-collection-form-modal'
+                                                                }) %>
 </div>
