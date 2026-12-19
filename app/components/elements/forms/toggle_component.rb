@@ -5,10 +5,10 @@ module Elements
     # Component for a toggle-like radio button group field
     class ToggleComponent < FieldComponent
       renders_one :left_toggle_option, lambda { |**args|
-        Elements::Forms::ToggleOptionComponent.new(position: :left, **args)
+        SdrViewComponents::Forms::ToggleOptionComponent.new(position: :left, **args)
       }
       renders_one :right_toggle_option, lambda { |**args|
-        Elements::Forms::ToggleOptionComponent.new(position: :right, **args)
+        SdrViewComponents::Forms::ToggleOptionComponent.new(position: :right, **args)
       }
 
       def initialize(**args)
