@@ -1,11 +1,11 @@
 <div data-controller="work-type" data-work-type-sdr-tab-error-outlet=".tab-error">
   <div class="pane-section">
-    <%= render Elements::Forms::FieldsetComponent.new(label: t('work_form.fields.work_type.label'), tooltip: t('work_form.fields.work_type.tooltip_html'), mark_required: !readonly?) do %>
+    <%= render SdrViewComponents::Forms::FieldsetComponent.new(label: t('work_form.fields.work_type.label'), tooltip: t('work_form.fields.work_type.tooltip_html'), mark_required: !readonly?) do %>
       <% if readonly? %>
         <p>The collection manager has selected "<%= work_type %>" as the type for all deposits.</p>
         <%= form.hidden_field :work_type, data: { work_type_target: 'workTypeHidden' } %>
       <% else %>
-        <%= render Elements::Forms::InvalidFeedbackComponent.new(form:, field_name: :work_type, classes: 'mb-2') %>
+        <%= render SdrViewComponents::Forms::InvalidFeedbackComponent.new(form:, field_name: :work_type, classes: 'mb-2') %>
         <div class="types-container">
           <%= render Elements::Forms::InputCollectionRadioButtonsComponent.new(form:, field_name: :work_type, input_collection: WorkType.all, input_data: { work_type_target: 'workTypeRadio', action: 'work-type#showSubtypes click->tooltips#hideAll' }, mark_required: true) %>
         </div>
@@ -41,7 +41,7 @@
 
   <%# Other %>
   <%= render Edit::WorkSubtypesComponent.new(form:, work_type: 'Other', label:, tooltip:, legend_classes:) do %>
-    <%= render Elements::Forms::TextFieldComponent.new(form:, field_name: :other_work_subtype, label: 'Description for "Other"', mark_required: true) %>
+    <%= render SdrViewComponents::Forms::TextFieldComponent.new(form:, field_name: :other_work_subtype, label_text: 'Description for "Other"', label_mark_required: true, mark_required: true) %>
   <% end %>
 
   <% required_subtypes.each do |subtype| %>
