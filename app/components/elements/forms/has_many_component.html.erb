@@ -1,4 +1,4 @@
-<%= render Elements::Forms::FieldsetComponent.new(data: fieldset_data, classes: fieldset_classes, id: fieldset_id) do |component| %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(data: fieldset_data, classes: fieldset_classes, id: fieldset_id) do |component| %>
   <% if label_text %>
     <% component.with_legend do %>
       <h3 class="tooltip-header">
