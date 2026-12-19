@@ -1,12 +1,11 @@
-<tr style="vertical-align: middle;">
-  <td><%= content_file.filename %></td>
-  <td>
+<%= render SdrViewComponents::Tables::RowComponent.new(values: [content_file.filename], style: 'vertical-align: middle;') do |row| %>
+  <% row.with_cell do %>
     <%= render Works::Edit::ContentFileDescriptionComponent.new(content_file:) %>
-  </td>
-  <td>
+  <% end %>
+  <% row.with_cell do %>
     <%= render Works::Edit::ContentFileHideComponent.new(content_file:) %>
-  </td>
-  <td>
+  <% end %>
+  <% row.with_cell do %>
     <%= render Works::Edit::ContentFileDeleteComponent.new(content_file:) %>
-  </td>
-</tr>
+  <% end %>
+<% end %>
