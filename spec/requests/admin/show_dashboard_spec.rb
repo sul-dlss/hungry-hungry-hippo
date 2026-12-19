@@ -25,5 +25,13 @@ RSpec.describe 'Show admin dashboard' do
 
       expect(response).to have_http_status(:ok)
     end
+
+    it 'renders a single breadcrumbs nav' do
+      get '/admin/dashboard'
+
+      page = Capybara.string(response.body)
+      expect(page).to have_css('#breadcrumbs', count: 1)
+      expect(page).to have_css('nav nav', count: 0)
+    end
   end
 end

@@ -52,10 +52,8 @@
     <% end %>
     <%= render SdrViewComponents::Elements::SkipLinksComponent.new %>
     <%= render Structure::HeaderComponent.new %>
-    <div class="breadcrumbs">
-      <nav id="breadcrumbs" aria-label="Breadcrumbs for navigation" class="container">
-        <%= yield :breadcrumbs %>
-      </nav>
+    <div class="container">
+      <%= yield :breadcrumbs %>
     </div>
     <%= tag.main id: 'main-container', data: { controller: 'tooltips', tooltips_ahoy_value: Settings.ahoy.tooltip } do %>
       <% if content_for?(:fluid_body) %>
