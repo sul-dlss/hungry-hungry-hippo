@@ -1,4 +1,4 @@
-<%= render Elements::Forms::FieldsetComponent.new(label: helpers.t('work_form.fields.related_works.use_citation.label'), data: { controller: 'radio' }) do %>
+<%= render SdrViewComponents::Forms::FieldsetComponent.new(label: helpers.t('work_form.fields.related_works.use_citation.label'), data: { controller: 'radio' }) do %>
 
   <div class="form-check">
     <%= form.radio_button :use_citation, 'false', class: 'form-check-input', data: { radio_target: 'radio', action: 'radio#toggle' } %>
