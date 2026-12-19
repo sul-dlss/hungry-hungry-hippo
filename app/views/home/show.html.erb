@@ -98,7 +98,8 @@
             <label for="mce-EMAIL" class="visually-hidden">Sign up for our newsletter</label>
             <div class="input-group">
               <input type="email" value="" name="EMAIL" class="form-control" id="mce-EMAIL" autocomplete="email" placeholder="Enter email address" required>
-              <input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe" class="btn btn-primary">
+              <%= render SdrViewComponents::Elements::ButtonComponent.new(label: 'Subscribe', variant: :primary, type: 'submit',
+                                                                          name: 'subscribe', value: 'Subscribe', id: 'mc-embedded-subscribe') %>
             </div>
           <% end %>
         </div>
