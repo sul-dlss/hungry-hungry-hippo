@@ -31,6 +31,7 @@ RSpec.describe 'Search for and show a user' do
       click_link_or_button('Search')
     end
     expect(page).to have_css('.invalid-feedback', text: 'User not found')
+    expect(page).to have_css('#user-search input[aria-invalid="true"][aria-describedby$="sunetid_error"]')
 
     fill_in('Search for user by SUNet', with: user.sunetid)
     within('#user-search') do
